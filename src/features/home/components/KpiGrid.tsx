@@ -5,6 +5,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
+import { colors, fontSize, spacing, radius, shadow } from '../../../theme';
 
 export type KpiType = 'trips' | 'sla' | 'credit' | 'pod';
 
@@ -137,7 +138,9 @@ export default function KpiGrid({ items }: Props) {
           </View>
 
           {/* Label */}
-          <Text style={ss.label}>{item.label}</Text>
+          <Text style={ss.label} numberOfLines={2}>
+            {item.label}
+          </Text>
 
           {/* Big Number */}
           <Text
@@ -154,7 +157,7 @@ export default function KpiGrid({ items }: Props) {
               ss.sub,
               item.subColor ? { color: item.subColor } : {},
             ]}
-            numberOfLines={1}>
+            numberOfLines={2}>
             {item.sub}
           </Text>
         </View>
@@ -167,68 +170,64 @@ const ss = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
-    marginBottom: 16,
+    gap: spacing.md,
+    marginBottom: spacing.lg,
   },
   box: {
     flex: 1,
     minWidth: '46%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 16,
+    backgroundColor: colors.white,
+    borderRadius: radius.lg,
+    padding: 14,
     borderWidth: 1,
-    borderColor: '#E8ECF0',
-    shadowColor: '#102B36',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    borderColor: colors.border,
+    ...shadow.card,
+    elevation: 1,
   },
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   iconCircle: {
     width: 36,
     height: 36,
-    borderRadius: 12,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   trendPill: {
-    paddingHorizontal: 8,
+    flexShrink: 1,
+    marginLeft: spacing.sm,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 3,
-    borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    borderRadius: radius.pill,
+    backgroundColor: colors.background,
   },
   trendText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#64748B',
-    letterSpacing: 0.2,
+    fontSize: fontSize.caption,
+    fontWeight: '600',
+    color: colors.textMuted,
   },
   label: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#64748B',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: fontSize.caption + 1,
+    fontWeight: '500',
+    color: colors.textMuted,
   },
   value: {
-    fontSize: 27,
-    lineHeight: 33,
-    fontWeight: '800',
-    color: '#102B36',
-    marginTop: 4,
-    letterSpacing: -0.6,
+    fontSize: 26,
+    lineHeight: 34,
+    fontWeight: '700',
+    color: colors.text,
+    marginTop: 2,
     fontVariant: ['tabular-nums'],
   },
   sub: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: '#64748B',
-    marginTop: 6,
+    fontSize: fontSize.caption,
+    fontWeight: '500',
+    color: colors.textMuted,
+    marginTop: spacing.xs,
+    lineHeight: 17,
   },
 });

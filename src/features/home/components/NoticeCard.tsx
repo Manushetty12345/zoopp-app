@@ -240,7 +240,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: '#FFFFFF',
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   headerArrow: {
     position: 'absolute',

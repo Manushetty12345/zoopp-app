@@ -7,8 +7,8 @@ import { useNavigation } from '@react-navigation/native';
 import { DocumentVaultItem } from '../components';
 
 const C = {
-  ink: '#102B36', muted: '#6E848D', white: '#FFFFFF', paper: '#F4F7F8',
-  border: '#E3EBED', teal: '#0C827D', tealLight: '#E5F5F4',
+  ink: '#1F0A2E', muted: '#7A6A88', white: '#FFFFFF', paper: '#F7F3FA',
+  border: '#E8DDF0', teal: '#0C827D', tealLight: '#E5F5F4',
   green: '#10B981', greenLight: '#D1FAE5', blue: '#0284C7', blueLight: '#E0F2FE',
   amber: '#F59E0B', amberLight: '#FEF3C7',
 };
@@ -123,7 +123,7 @@ const ss = StyleSheet.create({
   content: { padding: 16, paddingBottom: 40 },
   noticeBox: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', borderRadius: 12, padding: 12, marginBottom: 14 },
   noticeText: { flex: 1, fontSize: 12, lineHeight: 18 },
-  sectionTitle: { fontSize: 13, fontWeight: '800', color: C.ink, marginBottom: 12, textTransform: 'uppercase', letterSpacing: 0.5 },
+  sectionTitle: { fontSize: 13, fontWeight: '800', color: C.ink, marginBottom: 12, textTransform: 'uppercase', letterSpacing: 0.2 },
   docCard: {
     flexDirection: 'row', alignItems: 'center', gap: 14,
     backgroundColor: C.white, borderWidth: 1, borderColor: C.border,

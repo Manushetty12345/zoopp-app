@@ -1,0 +1,4 @@
+<resources>
+    <!-- Same as colors.primary in src/theme/colors.ts -->
+    <color name="brand_primary">#6F03A6</color>
+</resources>

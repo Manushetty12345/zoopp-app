@@ -106,7 +106,14 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
               strokeWidth={focused ? 2.4 : 2}
             />
 
-            <Text style={[styles.label, { color: labelColor }]}>{tab.label}</Text>
+            <Text
+              style={[styles.label, { color: labelColor }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+              maxFontSizeMultiplier={1.2}>
+              {tab.label}
+            </Text>
           </Pressable>
         );
       })}
@@ -145,6 +152,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     paddingTop: 8,
     paddingBottom: 4,
+    paddingHorizontal: 2,
     gap: 4,
     position: 'relative',
   },
@@ -155,5 +163,5 @@ const styles = StyleSheet.create({
     height: 3,
     backgroundColor: colors.accentYellow,
   },
-  label: { fontSize: 11, fontWeight: '700', letterSpacing: 0.2 },
+  label: { fontSize: 12, fontWeight: '700', letterSpacing: 0.1, textAlign: 'center', alignSelf: 'stretch' },
 });

@@ -451,7 +451,7 @@ const ss = StyleSheet.create({
     fontWeight: '700',
     color: '#94A3B8',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
     marginTop: 1,
   },
 
@@ -609,7 +609,7 @@ const ss = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: '#1E293B',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   hygieneBadge: {
     backgroundColor: '#D1FAE5',

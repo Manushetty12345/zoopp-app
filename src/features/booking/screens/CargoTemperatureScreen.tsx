@@ -81,7 +81,7 @@ function CargoLineForm({
         )}
       </View>
 
-      <Text style={ls.fieldLabel}>CARGO CATEGORY *</Text>
+      <Text style={ls.fieldLabel}>Cargo category *</Text>
       <TouchableOpacity
         style={[ls.dropdownTrigger, isCatOpen && ls.dropdownTriggerOpen]}
         onPress={() => {
@@ -91,7 +91,7 @@ function CargoLineForm({
         }}
         activeOpacity={0.8}
       >
-        <Text style={ls.dropdownText} numberOfLines={1}>
+        <Text style={ls.dropdownText} numberOfLines={2}>
           {loadingCats
             ? 'Loading categories...'
             : selectedCat?.label || selectedCat?.name || category.replace(/_/g, ' ')}
@@ -132,7 +132,7 @@ function CargoLineForm({
         </View>
       )}
 
-      <Text style={ls.fieldLabel}>PRODUCT DESCRIPTION *</Text>
+      <Text style={ls.fieldLabel}>Product description *</Text>
       <TextInput
         style={ls.inputBox}
         value={description}
@@ -141,7 +141,7 @@ function CargoLineForm({
         placeholderTextColor="#94A3B8"
       />
 
-      <Text style={ls.fieldLabel}>PACKAGING TYPE *</Text>
+      <Text style={ls.fieldLabel}>Packaging type *</Text>
       <TouchableOpacity
         style={[ls.dropdownTrigger, isPkgOpen && ls.dropdownTriggerOpen]}
         onPress={() => {
@@ -151,7 +151,7 @@ function CargoLineForm({
         }}
         activeOpacity={0.8}
       >
-        <Text style={ls.dropdownText} numberOfLines={1}>
+        <Text style={ls.dropdownText} numberOfLines={2}>
           {selectedPkg
             ? typeof selectedPkg === 'string'
               ? selectedPkg.replace(/_/g, ' ')
@@ -194,7 +194,7 @@ function CargoLineForm({
 
       <View style={ss.twoCol}>
         <View style={{ flex: 1 }}>
-          <Text style={ls.fieldLabel}>QUANTITY (UNITS) *</Text>
+          <Text style={ls.fieldLabel}>Quantity (units) *</Text>
           <TextInput
             style={[ls.inputBox, ss.monoFont]}
             value={qty}
@@ -205,7 +205,7 @@ function CargoLineForm({
           />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={ls.fieldLabel}>GROSS WEIGHT (KG) *</Text>
+          <Text style={ls.fieldLabel}>Gross weight (kg) *</Text>
           <TextInput
             style={[ls.inputBox, ss.monoFont]}
             value={weight}
@@ -232,7 +232,7 @@ function CargoLineForm({
         />
       </View>
 
-      <Text style={ls.fieldLabel}>DIETARY COMPLIANCE *</Text>
+      <Text style={ls.fieldLabel}>Dietary compliance *</Text>
       <TouchableOpacity
         style={[ls.dropdownTrigger, isDietOpen && ls.dropdownTriggerOpen]}
         onPress={() => {
@@ -242,7 +242,7 @@ function CargoLineForm({
         }}
         activeOpacity={0.8}
       >
-        <Text style={ls.dropdownText} numberOfLines={1}>
+        <Text style={ls.dropdownText} numberOfLines={2}>
           {selectedDiet
             ? typeof selectedDiet === 'string'
               ? selectedDiet.replace(/_/g, ' ')
@@ -283,7 +283,7 @@ function CargoLineForm({
         </View>
       )}
 
-      <Text style={ls.fieldLabel}>ALLERGENS (OPTIONAL)</Text>
+      <Text style={ls.fieldLabel}>Allergens (optional)</Text>
       <TextInput
         style={[ls.inputBox, { marginBottom: 0 }]}
         value={allergens}
@@ -424,7 +424,7 @@ export function CargoTemperatureStep({
               <Text style={ls.sectionSub}>Select required chamber thermal band</Text>
             </View>
             <View style={ls.mandatoryPill}>
-              <Text style={ls.mandatoryPillText}>MANDATORY</Text>
+              <Text style={ls.mandatoryPillText}>Mandatory</Text>
             </View>
           </View>
 
@@ -484,7 +484,7 @@ export function CargoTemperatureStep({
               <Text style={ls.sectionSub}>Itemized cold-chain & FSSAI cargo details</Text>
             </View>
             <View style={ls.fssaiPill}>
-              <Text style={ls.fssaiPillText}>FSSAI CHECKED</Text>
+              <Text style={ls.fssaiPillText}>FSSAI checked</Text>
             </View>
           </View>
 
@@ -534,13 +534,13 @@ export function CargoTemperatureStep({
 
         {/* Special Handling / Driver Instruction (Dynamic from DB) */}
         <View style={ss.formCard}>
-          <Text style={ls.fieldLabel}>SPECIAL HANDLING / DRIVER INSTRUCTION</Text>
+          <Text style={ls.fieldLabel}>Special handling / driver instruction</Text>
           <TouchableOpacity
             style={[ls.dropdownTrigger, isHandlingOpen && ls.dropdownTriggerOpen]}
             onPress={() => setIsHandlingOpen(!isHandlingOpen)}
             activeOpacity={0.8}
           >
-            <Text style={ls.dropdownText} numberOfLines={1}>
+            <Text style={ls.dropdownText} numberOfLines={2}>
               {handlingOptions.find((h: any) => h.id === handlingInstruction)?.label ||
                 'Select special instruction (optional)'}
             </Text>
@@ -590,7 +590,7 @@ export function CargoTemperatureStep({
 
           {handlingInstruction === 'others' && (
             <View style={{ marginTop: 10 }}>
-              <Text style={ls.fieldLabel}>CUSTOM DRIVER INSTRUCTION *</Text>
+              <Text style={ls.fieldLabel}>Custom driver instruction *</Text>
               <TextInput
                 style={[ls.inputBox, { minHeight: 72, textAlignVertical: 'top', paddingTop: 10 }]}
                 multiline
@@ -707,7 +707,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 10,
       fontWeight: '900',
       color: C.red,
-      letterSpacing: 0.5,
+      letterSpacing: 0.2,
     },
     fssaiPill: {
       backgroundColor: '#ECFDF5',
@@ -721,7 +721,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 10,
       fontWeight: '900',
       color: C.green,
-      letterSpacing: 0.5,
+      letterSpacing: 0.2,
     },
 
     tempBandGrid: {
@@ -819,7 +819,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 11,
       fontWeight: '900',
       color: '#FFFFFF',
-      letterSpacing: 0.5,
+      letterSpacing: 0.2,
     },
     cargoLineMiniMeta: {
       fontSize: 12,
@@ -844,7 +844,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 11,
       fontWeight: '800',
       color: '#475569',
-      letterSpacing: 0.6,
+      letterSpacing: 0.2,
       marginBottom: 6,
       marginTop: 4,
     },

@@ -29,10 +29,10 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -328,7 +328,7 @@ export default function SupportScreen() {
             <Text style={ss.modalTitle}>Open Support Ticket</Text>
             <Text style={ss.modalSub}>Ops team responds within 15 minutes</Text>
 
-            <Text style={ss.inputLabel}>SUBJECT</Text>
+            <Text style={ss.inputLabel}>Subject</Text>
             <TextInput
               style={ss.textInput}
               value={subject}
@@ -337,7 +337,7 @@ export default function SupportScreen() {
               placeholderTextColor="#94A3B8"
             />
 
-            <Text style={ss.inputLabel}>CATEGORY</Text>
+            <Text style={ss.inputLabel}>Category</Text>
             <View style={ss.categoryRow}>
               {[
                 { id: 'temperature_query', label: 'Temperature' },
@@ -356,7 +356,7 @@ export default function SupportScreen() {
               ))}
             </View>
 
-            <Text style={ss.inputLabel}>DESCRIPTION</Text>
+            <Text style={ss.inputLabel}>Description</Text>
             <TextInput
               style={[ss.textInput, { height: 90, textAlignVertical: 'top' }]}
               value={description}
@@ -453,7 +453,7 @@ const ss = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerSub: { fontSize: 9.5, fontWeight: '800', color: 'rgba(255,255,255,0.75)', letterSpacing: 1 },
+  headerSub: { fontSize: 9.5, fontWeight: '800', color: 'rgba(255,255,255,0.75)', letterSpacing: 0.2 },
   headerTitle: { fontSize: 18, fontWeight: '900', color: C.white },
   headerRight: { padding: 4, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.12)' },
   headerLogo: { width: 38, height: 38 },
@@ -470,7 +470,7 @@ const ss = StyleSheet.create({
     marginBottom: 16,
   },
   heroOpsTop: { marginBottom: 12 },
-  heroOpsTag: { fontSize: 9.5, fontWeight: '800', color: C.primary, letterSpacing: 0.8 },
+  heroOpsTag: { fontSize: 9.5, fontWeight: '800', color: C.primary, letterSpacing: 0.2 },
   heroOpsTitle: { fontSize: 18, fontWeight: '900', color: C.ink, marginTop: 2 },
   heroOpsSub: { fontSize: 11, color: C.muted, marginTop: 2 },
   callOpsBtn: {
@@ -544,7 +544,7 @@ const ss = StyleSheet.create({
   },
   modalTitle: { fontSize: 18, fontWeight: '800', color: C.ink },
   modalSub: { fontSize: 11.5, color: C.muted, marginTop: 2, marginBottom: 14 },
-  inputLabel: { fontSize: 9.5, fontWeight: '800', color: C.muted, letterSpacing: 0.6, marginBottom: 4, marginTop: 8 },
+  inputLabel: { fontSize: 9.5, fontWeight: '800', color: C.muted, letterSpacing: 0.2, marginBottom: 4, marginTop: 8 },
   textInput: {
     backgroundColor: '#F8FAFC',
     borderWidth: 1,

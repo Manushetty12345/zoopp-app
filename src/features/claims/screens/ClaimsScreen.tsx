@@ -33,11 +33,11 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
+  canvas: '#F7F3FA',
   cardBg: '#FFFFFF',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -407,12 +407,12 @@ export default function ClaimsScreen() {
 
               <View style={ss.cardFooter}>
                 <View>
-                  <Text style={ss.amountLabel}>CLAIM VALUE</Text>
+                  <Text style={ss.amountLabel}>Claim value</Text>
                   <Text style={ss.amountVal}>{item.claimAmount}</Text>
                 </View>
 
                 <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={ss.amountLabel}>FILED ON</Text>
+                  <Text style={ss.amountLabel}>Filed on</Text>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: C.muted, marginTop: 2 }}>
                     {item.submittedAt}
                   </Text>
@@ -436,7 +436,7 @@ export default function ClaimsScreen() {
 
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               {/* SELECT SHIPMENT */}
-              <Text style={ss.fieldLabel}>BOOKING ID</Text>
+              <Text style={ss.fieldLabel}>Booking ID</Text>
               {shipmentOptions.length > 0 ? (
                 <ScrollView
                   horizontal
@@ -475,7 +475,7 @@ export default function ClaimsScreen() {
               )}
 
               {/* CLAIM TYPE CHIPS */}
-              <Text style={[ss.fieldLabel, { marginTop: 12 }]}>DISPUTE REASON</Text>
+              <Text style={[ss.fieldLabel, { marginTop: 12 }]}>Dispute reason</Text>
               <View style={ss.typeGrid}>
                 {CLAIM_REASONS.map((t) => (
                   <TouchableOpacity
@@ -502,7 +502,7 @@ export default function ClaimsScreen() {
               />
 
               {/* DESCRIPTION */}
-              <Text style={[ss.fieldLabel, { marginTop: 12 }]}>INCIDENT DETAILS & NOTES</Text>
+              <Text style={[ss.fieldLabel, { marginTop: 12 }]}>Incident details & notes</Text>
               <TextInput
                 style={ss.textArea}
                 multiline
@@ -627,7 +627,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: 'rgba(255,255,255,0.75)',
-    letterSpacing: 1,
+    letterSpacing: 0.2,
     textTransform: 'uppercase',
   },
   headerTitle: {
@@ -684,7 +684,7 @@ const ss = StyleSheet.create({
     fontSize: 13.5,
     fontWeight: '900',
     color: C.ink,
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   sectionSub: {
     fontSize: 12,
@@ -753,7 +753,7 @@ const ss = StyleSheet.create({
   statusText: {
     fontSize: 10.5,
     fontWeight: '800',
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   issueText: {
     fontSize: 13.5,
@@ -773,7 +773,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   amountVal: {
     fontSize: 17,
@@ -835,7 +835,7 @@ const ss = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: '#475569',
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
     marginBottom: 8,
   },
   inputReadonly: {

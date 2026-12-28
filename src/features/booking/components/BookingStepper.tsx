@@ -6,10 +6,10 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
 const C = {
-  ink: '#102B36',
-  muted: '#6E848D',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
   white: '#FFFFFF',
-  border: '#E3EBED',
+  border: '#E8DDF0',
   teal: '#0C827D',
   green: '#10B981',
 };

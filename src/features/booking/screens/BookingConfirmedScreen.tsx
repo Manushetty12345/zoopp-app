@@ -34,10 +34,10 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -417,7 +417,7 @@ export default function BookingConfirmedScreen() {
         {/* Booking Reference & LR Bar */}
         <View style={ss.refCard}>
           <View style={ss.refLeft}>
-            <Text style={ss.refLabel}>BOOKING REFERENCE</Text>
+            <Text style={ss.refLabel}>Booking reference</Text>
             <View style={ss.refRow}>
               <Text style={ss.refId}>{bookingNumber || bookingId || '—'}</Text>
               <TouchableOpacity onPress={handleCopyRef} activeOpacity={0.7} style={ss.copyBtn}>
@@ -439,7 +439,7 @@ export default function BookingConfirmedScreen() {
         {/* Autonomous Lorry Receipt (LR) Action Card */}
         <View style={ss.lrCard}>
           <View style={ss.lrLeft}>
-            <Text style={ss.lrLabel}>AUTONOMOUS LORRY RECEIPT</Text>
+            <Text style={ss.lrLabel}>Autonomous lorry receipt</Text>
             <Text style={ss.lrNumber}>{lrNumber || '—'}</Text>
             <Text style={ss.lrSub}>GST & E-Way Bill Linked · Tamper-proof</Text>
           </View>
@@ -453,7 +453,7 @@ export default function BookingConfirmedScreen() {
         <View style={ss.driverSection}>
           <View style={ss.sectionTitleRow}>
             <Text style={ss.sectionTitle}>Assigned Carrier & Telemetry</Text>
-            <Text style={ss.sectionTag}>LIVE OBD</Text>
+            <Text style={ss.sectionTag}>Live OBD</Text>
           </View>
           <DriverAssignedCard
             driverName={driverInfo.name}
@@ -563,7 +563,7 @@ export default function BookingConfirmedScreen() {
               <View style={{ alignItems: 'center', width: '100%' }}>
                 <View style={ss.callBadgePill}>
                   <View style={ss.callBadgeDot} />
-                  <Text style={ss.callBadgeText}>CONNECTED VIA ZOOPP</Text>
+                  <Text style={ss.callBadgeText}>Connected via Zoopp</Text>
                 </View>
 
               <View style={ss.callAvatarHalo}>
@@ -880,7 +880,7 @@ const ss = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerSub: { fontSize: 10, fontWeight: '700', color: 'rgba(255,255,255,0.65)', letterSpacing: 0.8 },
+  headerSub: { fontSize: 10, fontWeight: '700', color: 'rgba(255,255,255,0.65)', letterSpacing: 0.2 },
   headerTitle: { fontSize: 18, fontWeight: '800', color: C.white, letterSpacing: -0.4 },
   headerRight: { alignItems: 'center', justifyContent: 'center' },
   logoImage: { width: 40, height: 40 },
@@ -946,7 +946,7 @@ const ss = StyleSheet.create({
     elevation: 2,
   },
   refLeft: { flex: 1 },
-  refLabel: { fontSize: 10.5, fontWeight: '800', color: C.muted, letterSpacing: 0.7 },
+  refLabel: { fontSize: 10.5, fontWeight: '800', color: C.muted, letterSpacing: 0.2 },
   refRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
   refId: { fontSize: 17, fontWeight: '900', color: C.ink, fontVariant: ['tabular-nums'] },
   copyBtn: {
@@ -986,7 +986,7 @@ const ss = StyleSheet.create({
     marginBottom: 16,
   },
   lrLeft: { flex: 1 },
-  lrLabel: { fontSize: 10.5, fontWeight: '900', color: C.primary, letterSpacing: 0.7 },
+  lrLabel: { fontSize: 10.5, fontWeight: '900', color: C.primary, letterSpacing: 0.2 },
   lrNumber: { fontSize: 17, fontWeight: '900', color: C.primaryDeep, marginTop: 3 },
   lrSub: { fontSize: 12, fontWeight: '500', color: '#64748B', marginTop: 2 },
   lrDownloadBtn: {
@@ -1175,7 +1175,7 @@ const ss = StyleSheet.create({
     fontSize: 11.5,
     fontWeight: '900',
     color: C.primary,
-    letterSpacing: 1,
+    letterSpacing: 0.2,
   },
   callAvatarHalo: {
     width: 152,

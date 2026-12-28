@@ -26,9 +26,9 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   iceBg: '#F0F7FF',
@@ -77,7 +77,7 @@ export default function DriverAssignedCard({
           <View style={ss.nameRow}>
             <Text style={ss.name}>{driverName}</Text>
             <View style={ss.pillGreen}>
-              <Text style={ss.pillGreenText}>VERIFIED</Text>
+              <Text style={ss.pillGreenText}>Verified</Text>
             </View>
           </View>
           <Text style={ss.vehicle}>{vehicleInfo}</Text>
@@ -135,7 +135,7 @@ export default function DriverAssignedCard({
         <View style={{ flex: 1 }}>
           <View style={ss.noticeHeaderRow}>
             <Text style={ss.noticeTitle}>Pre-Cooling Protocol Active</Text>
-            <Text style={ss.noticeBadge}>SENSOR LIVE</Text>
+            <Text style={ss.noticeBadge}>Sensor live</Text>
           </View>
           <Text style={ss.noticeText}>
             Current chamber: <Text style={ss.tempHighlight}>{chamberTemp}</Text> · Target setpoint: <Text style={ss.tempHighlight}>{targetTemp}</Text>. Loading remains locked until automated temperature audit passes.
@@ -198,7 +198,7 @@ const ss = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: 6,
   },
-  pillGreenText: { fontSize: 8.5, fontWeight: '900', color: C.green, letterSpacing: 0.4 },
+  pillGreenText: { fontSize: 8.5, fontWeight: '900', color: C.green, letterSpacing: 0.2 },
   vehicle: { fontSize: 11, fontWeight: '600', color: C.muted, marginTop: 2 },
   badgeRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 5, flexWrap: 'wrap' },
   pillHygiene: {
@@ -270,7 +270,7 @@ const ss = StyleSheet.create({
     paddingHorizontal: 5,
     paddingVertical: 2,
     borderRadius: 4,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   noticeText: { fontSize: 11, color: '#334155', lineHeight: 16 },
   tempHighlight: { fontWeight: '800', color: C.iceText },

@@ -44,11 +44,11 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
+  canvas: '#F7F3FA',
   cardBg: '#FFFFFF',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -633,7 +633,7 @@ export default function TrackLiveScreen() {
             <View>
               <View style={ss.watchdogTitleRow}>
                 <View style={ss.watchdogDot} />
-                <Text style={ss.watchdogTitle}>DUAL-LAYER IOT WATCHDOG</Text>
+                <Text style={ss.watchdogTitle}>Dual-layer IoT watchdog</Text>
               </View>
               <Text style={ss.watchdogSub}>GeoTracker BLE Hardware + Driver GPS Sync</Text>
             </View>
@@ -645,7 +645,7 @@ export default function TrackLiveScreen() {
 
           <View style={ss.watchdogGrid}>
             <View style={ss.watchdogTilePrimary}>
-              <Text style={ss.watchdogTileLabelPrimary}>PRIMARY GEOTRACKER BLE</Text>
+              <Text style={ss.watchdogTileLabelPrimary}>Primary geotracker BLE</Text>
               <Text style={ss.watchdogValPrimary}>{formattedTemp}</Text>
               <View style={ss.watchdogPillRow}>
                 <Text style={ss.watchdogPillPrimary}>
@@ -655,7 +655,7 @@ export default function TrackLiveScreen() {
             </View>
 
             <View style={ss.watchdogTileSecondary}>
-              <Text style={ss.watchdogTileLabelSecondary}>DRIVER MOBILE GPS</Text>
+              <Text style={ss.watchdogTileLabelSecondary}>Driver mobile GPS</Text>
               <Text style={ss.watchdogValSecondary}>{liveSpeed}</Text>
               <View style={ss.watchdogPillRow}>
                 <Text style={ss.watchdogPillSecondary}>
@@ -694,7 +694,7 @@ export default function TrackLiveScreen() {
         <View style={ss.card}>
           <View style={ss.cardHeader}>
             <View>
-              <Text style={ss.cardSuperTitle}>COLD CHAIN TELEMETRY</Text>
+              <Text style={ss.cardSuperTitle}>Cold chain telemetry</Text>
               <Text style={ss.cardMainTitle}>Compartment Temperature</Text>
             </View>
             <View style={ss.slaBadge}>
@@ -1003,7 +1003,7 @@ export default function TrackLiveScreen() {
           <View style={[ss.fullMapBottomCard, { bottom: Math.max(insets.bottom, 16) + 8 }]}>
             <View style={ss.fullMapStatsRow}>
               <View style={ss.fullMapStat}>
-                <Text style={ss.fullMapStatLabel}>REMAINING</Text>
+                <Text style={ss.fullMapStatLabel}>Remaining</Text>
                 <Text style={ss.fullMapStatVal}>
                   {(liveTrip?.truck?.distanceRemainingKm ?? routeData?.totalDistanceKm) != null
                     ? `${Math.round(Number(liveTrip?.truck?.distanceRemainingKm ?? routeData?.totalDistanceKm))} km`
@@ -1012,7 +1012,7 @@ export default function TrackLiveScreen() {
               </View>
               <View style={ss.fullMapStatDivider} />
               <View style={ss.fullMapStat}>
-                <Text style={ss.fullMapStatLabel}>CHAMBER</Text>
+                <Text style={ss.fullMapStatLabel}>Chamber</Text>
                 <Text style={[ss.fullMapStatVal, { color: '#0284C7' }]}>{formattedTemp}</Text>
               </View>
               <View style={ss.fullMapStatDivider} />
@@ -1049,7 +1049,7 @@ export default function TrackLiveScreen() {
               <View style={{ alignItems: 'center', width: '100%' }}>
                 <View style={ss.callTopBadge}>
                   <View style={ss.callPulseDot} />
-                  <Text style={ss.callTopBadgeText}>CONNECTED VIA ZOOPP</Text>
+                  <Text style={ss.callTopBadgeText}>Connected via Zoopp</Text>
                 </View>
 
                 <View style={ss.callAvatarHalo}>
@@ -1336,7 +1336,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: 'rgba(255,255,255,0.75)',
-    letterSpacing: 1,
+    letterSpacing: 0.2,
     textTransform: 'uppercase',
   },
   headerTitle: {
@@ -1485,7 +1485,7 @@ const ss = StyleSheet.create({
     fontSize: 12,
     fontWeight: '900',
     color: C.ink,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   watchdogSub: {
     fontSize: 10,
@@ -1531,7 +1531,7 @@ const ss = StyleSheet.create({
     fontSize: 8.5,
     fontWeight: '800',
     color: '#0369A1',
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   watchdogValPrimary: {
     fontSize: 22,
@@ -1551,7 +1551,7 @@ const ss = StyleSheet.create({
     fontSize: 8.5,
     fontWeight: '800',
     color: '#475569',
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   watchdogValSecondary: {
     fontSize: 22,
@@ -1619,7 +1619,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: C.blue,
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
   },
   cardMainTitle: {
     fontSize: 14,
@@ -1895,7 +1895,7 @@ const ss = StyleSheet.create({
     fontSize: 12,
     fontWeight: '800',
     color: C.primary,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   driverVehicle: {
     fontSize: 13,
@@ -2052,7 +2052,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   fullMapStatVal: {
     fontSize: 15,
@@ -2119,7 +2119,7 @@ const ss = StyleSheet.create({
     marginBottom: 30,
   },
   callPulseDot: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: C.green },
-  callTopBadgeText: { fontSize: 11.5, fontWeight: '900', color: C.primary, letterSpacing: 1 },
+  callTopBadgeText: { fontSize: 11.5, fontWeight: '900', color: C.primary, letterSpacing: 0.2 },
   callAvatarHalo: {
     width: 152,
     height: 152,

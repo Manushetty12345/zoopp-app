@@ -38,10 +38,10 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   teal: '#0D9488',
@@ -196,7 +196,7 @@ function VerificationBarcode({ seed }: { seed: string }) {
   return (
     <View style={ss.barcodeCard}>
       <View style={{ flex: 1 }}>
-        <Text style={ss.barcodeTag}>DIGITALLY SIGNED · TAMPER-PROOF</Text>
+        <Text style={ss.barcodeTag}>Digitally signed · tamper-proof</Text>
         <Svg width={190} height={32} viewBox="0 0 190 32" style={{ marginTop: 6 }}>
           {bars.map((b, idx) => (
             <Rect key={idx} x={b.x} y={0} width={b.w} height={32} fill={C.ink} rx={0.5} />
@@ -854,7 +854,7 @@ export default function DocumentsVaultScreen() {
                     {/* Paper Header Banner */}
                     <View style={ss.paperBanner}>
                       <View style={{ flex: 1 }}>
-                        <Text style={ss.paperBrand}>ZOOPP LOGISTICS</Text>
+                        <Text style={ss.paperBrand}>Zoopp Logistics</Text>
                         <Text style={ss.paperDocTitle}>{selectedLr.docName}</Text>
                         <Text style={ss.paperDocSub}>
                           {selectedLr.typeLabel.toUpperCase()} · GST COMPLIANT
@@ -876,19 +876,19 @@ export default function DocumentsVaultScreen() {
                         </Text>
                       </View>
                       <View style={ss.paperMetaCell}>
-                        <Text style={ss.paperCellLabel}>BOOKING REF</Text>
+                        <Text style={ss.paperCellLabel}>Booking ref</Text>
                         <Text style={ss.paperCellVal}>
                           {selectedLr.shipmentNumber || '—'}
                         </Text>
                       </View>
                       <View style={ss.paperMetaCell}>
-                        <Text style={ss.paperCellLabel}>ISSUED DATE</Text>
+                        <Text style={ss.paperCellLabel}>Issued date</Text>
                         <Text style={ss.paperCellVal}>
                           {selectedLr.generatedDateFormatted}
                         </Text>
                       </View>
                       <View style={ss.paperMetaCell}>
-                        <Text style={ss.paperCellLabel}>FORMAT</Text>
+                        <Text style={ss.paperCellLabel}>Format</Text>
                         <Text style={ss.paperCellVal}>
                           {String(selectedLr.fileFormat || 'PDF').toUpperCase()}
                         </Text>
@@ -897,7 +897,7 @@ export default function DocumentsVaultScreen() {
 
                     {/* Consignor Block */}
                     <View style={ss.paperBox}>
-                      <Text style={ss.paperBoxHeader}>CONSIGNOR (SHIPPER)</Text>
+                      <Text style={ss.paperBoxHeader}>Consignor (shipper)</Text>
                       <Text style={ss.paperBoxBold}>
                         {customerInfo?.companyName || customerInfo?.fullName || 'Zoopp Registered Shipper'}
                       </Text>
@@ -912,7 +912,7 @@ export default function DocumentsVaultScreen() {
                     {/* Route Table */}
                     <View style={ss.paperRouteGrid}>
                       <View style={ss.paperRouteCol}>
-                        <Text style={ss.paperBoxHeader}>PICKUP ORIGIN</Text>
+                        <Text style={ss.paperBoxHeader}>Pickup origin</Text>
                         <Text style={ss.paperBoxText}>
                           {selectedLrShipment?.originAddress ||
                             selectedLrShipment?.origin ||
@@ -920,7 +920,7 @@ export default function DocumentsVaultScreen() {
                         </Text>
                       </View>
                       <View style={[ss.paperRouteCol, { borderLeftWidth: 1, borderLeftColor: '#CBD5E1', paddingLeft: 10 }]}>
-                        <Text style={ss.paperBoxHeader}>DELIVERY DESTINATION</Text>
+                        <Text style={ss.paperBoxHeader}>Delivery destination</Text>
                         <Text style={ss.paperBoxText}>
                           {selectedLrShipment?.destinationAddress ||
                             selectedLrShipment?.destination ||
@@ -1127,7 +1127,7 @@ const ss = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerSub: { fontSize: 9, fontWeight: '800', color: 'rgba(255,255,255,0.78)', letterSpacing: 0.9 },
+  headerSub: { fontSize: 9, fontWeight: '800', color: 'rgba(255,255,255,0.78)', letterSpacing: 0.2 },
   headerTitle: { fontSize: 17.5, fontWeight: '900', color: C.white },
   headerRightGroup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   uploadHeaderBtn: {
@@ -1210,7 +1210,7 @@ const ss = StyleSheet.create({
     marginBottom: 10,
   },
   spotlightBadgeRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  spotlightTag: { fontSize: 9.5, fontWeight: '900', color: C.green, letterSpacing: 0.5 },
+  spotlightTag: { fontSize: 9.5, fontWeight: '900', color: C.green, letterSpacing: 0.2 },
   verifiedPill: {
     backgroundColor: C.greenLight,
     paddingHorizontal: 8,
@@ -1375,7 +1375,7 @@ const ss = StyleSheet.create({
     padding: 14,
     marginBottom: 14,
   },
-  previewSuper: { fontSize: 10, fontWeight: '800', color: C.primary, letterSpacing: 0.6 },
+  previewSuper: { fontSize: 10, fontWeight: '800', color: C.primary, letterSpacing: 0.2 },
   previewName: { fontSize: 15, fontWeight: '900', color: C.ink, marginTop: 2, marginBottom: 4 },
   previewSlipHeader: {
     flexDirection: 'row',
@@ -1396,7 +1396,7 @@ const ss = StyleSheet.create({
     marginTop: 10,
     marginBottom: 6,
   },
-  barcodeTag: { fontSize: 8.5, fontWeight: '900', color: C.green, letterSpacing: 0.5 },
+  barcodeTag: { fontSize: 8.5, fontWeight: '900', color: C.green, letterSpacing: 0.2 },
   barcodeCode: { fontSize: 9.5, fontWeight: '700', color: C.muted, marginTop: 4 },
   qrBox: {
     padding: 6,
@@ -1421,7 +1421,7 @@ const ss = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 10,
   },
-  paperBrand: { fontSize: 9.5, fontWeight: '900', color: C.yellow, letterSpacing: 1 },
+  paperBrand: { fontSize: 9.5, fontWeight: '900', color: C.yellow, letterSpacing: 0.2 },
   paperDocTitle: { fontSize: 15, fontWeight: '900', color: C.white, marginTop: 3 },
   paperDocSub: { fontSize: 9.5, fontWeight: '700', color: 'rgba(255,255,255,0.75)', marginTop: 2 },
   paperValidStamp: {
@@ -1432,7 +1432,7 @@ const ss = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
-  paperValidText: { fontSize: 9, fontWeight: '900', color: '#6EE7B7', letterSpacing: 0.4 },
+  paperValidText: { fontSize: 9, fontWeight: '900', color: '#6EE7B7', letterSpacing: 0.2 },
   paperMetaGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1448,7 +1448,7 @@ const ss = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: '#E2E8F0',
   },
-  paperCellLabel: { fontSize: 8.5, fontWeight: '800', color: C.muted, letterSpacing: 0.5 },
+  paperCellLabel: { fontSize: 8.5, fontWeight: '800', color: C.muted, letterSpacing: 0.2 },
   paperCellVal: { fontSize: 11.5, fontWeight: '800', color: C.ink, marginTop: 2 },
   paperBox: {
     marginHorizontal: 12,
@@ -1459,7 +1459,7 @@ const ss = StyleSheet.create({
     borderColor: '#CBD5E1',
     backgroundColor: C.white,
   },
-  paperBoxHeader: { fontSize: 8.5, fontWeight: '900', color: C.primary, letterSpacing: 0.6, marginBottom: 4 },
+  paperBoxHeader: { fontSize: 8.5, fontWeight: '900', color: C.primary, letterSpacing: 0.2, marginBottom: 4 },
   paperBoxBold: { fontSize: 13, fontWeight: '900', color: C.ink },
   paperBoxSub: { fontSize: 11, color: C.muted, marginTop: 2 },
   paperBoxText: { fontSize: 11, fontWeight: '600', color: C.ink, lineHeight: 16 },

@@ -27,11 +27,11 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
+  canvas: '#F7F3FA',
   cardBg: '#FFFFFF',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -472,19 +472,6 @@ export default function MyConsignmentsScreen() {
       {/* TOP BRAND HEADER: BACK BUTTON + TITLE + ZOOPP LOGO RIGHT */}
       <View style={[ss.header, { paddingTop: Math.max(insets.top, 14) }]}>
         <View style={ss.headerLeft}>
-          <TouchableOpacity
-            style={ss.backBtn}
-            onPress={() => {
-              if (navigation.canGoBack()) {
-                navigation.goBack();
-              } else {
-                navigation.navigate('Home');
-              }
-            }}
-            activeOpacity={0.75}
-          >
-            <ChevronLeft color={C.white} />
-          </TouchableOpacity>
           <Text style={ss.headerTitle}>My Shipments</Text>
         </View>
       </View>
@@ -557,8 +544,27 @@ export default function MyConsignmentsScreen() {
             <View style={ss.emptyIconCircle}>
               <TruckTagIcon color={C.primary} size={28} />
             </View>
-            <Text style={ss.emptyTitle}>No Shipments Found</Text>
-            <Text style={ss.emptySub}>Try selecting a different filter or search term.</Text>
+            {liveShipments.length === 0 ? (
+              <>
+                <Text style={ss.emptyTitle}>No shipments yet</Text>
+                <Text style={ss.emptySub}>
+                  Your bookings will show here, with live tracking and temperature.
+                </Text>
+                <TouchableOpacity
+                  style={ss.emptyCta}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  onPress={() => navigation.navigate('Book')}
+                >
+                  <Text style={ss.emptyCtaText}>+ Book your first truck</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <Text style={ss.emptyTitle}>No matching shipments</Text>
+                <Text style={ss.emptySub}>Try a different filter or search term.</Text>
+              </>
+            )}
           </View>
         ) : (
           filtered.map((item) => (
@@ -879,7 +885,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: 'rgba(255,255,255,0.75)',
-    letterSpacing: 1,
+    letterSpacing: 0.2,
     textTransform: 'uppercase',
   },
   headerTitle: {
@@ -1124,7 +1130,7 @@ const ss = StyleSheet.create({
     fontWeight: '700',
     color: '#94A3B8',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
     marginTop: 1,
   },
 
@@ -1302,7 +1308,7 @@ const ss = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: C.ink,
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   hygieneBadge: {
     backgroundColor: '#ECFDF5',
@@ -1479,7 +1485,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: '#047857',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   ratingSection: {
     gap: 5,
@@ -1488,7 +1494,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: '#92400E',
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
   },
   ratingGradePill: {
     flexDirection: 'row',
@@ -1560,13 +1566,31 @@ const ss = StyleSheet.create({
     marginBottom: 14,
   },
   emptyTitle: {
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 18,
+    fontWeight: '700',
     color: C.ink,
+    marginTop: 4,
   },
   emptySub: {
-    fontSize: 12,
+    fontSize: 14,
+    lineHeight: 20,
     color: C.muted,
-    marginTop: 4,
+    marginTop: 6,
+    textAlign: 'center',
+    paddingHorizontal: 24,
+  },
+  emptyCta: {
+    marginTop: 20,
+    backgroundColor: C.yellow,
+    paddingHorizontal: 24,
+    minHeight: 50,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyCtaText: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: C.primaryDeep,
   },
 });

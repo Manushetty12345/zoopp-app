@@ -31,11 +31,11 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
+  canvas: '#F7F3FA',
   cardBg: '#FFFFFF',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -310,7 +310,7 @@ export default function ConsigneeShareScreen() {
         {/* SECTION HEADER (HOMESCREEN STYLE) */}
         <View style={ss.welcomeRow}>
           <View>
-            <Text style={ss.welcomeLabel}>CONSIGNMENT HANDOVER</Text>
+            <Text style={ss.welcomeLabel}>Consignment handover</Text>
             <Text style={ss.welcomeName}>Delivery OTP & Audit</Text>
           </View>
           <View style={ss.liveStatusPill}>
@@ -321,7 +321,7 @@ export default function ConsigneeShareScreen() {
 
         {/* 4-DIGIT DELIVERY OTP HERO CARD */}
         <View style={ss.otpCard}>
-          <Text style={ss.otpLabel}>DELIVERY CONFIRMATION OTP</Text>
+          <Text style={ss.otpLabel}>Delivery confirmation OTP</Text>
           <Text style={ss.otpSubLabel}>
             Share this 4-digit code with Driver {driverName} upon inspection
           </Text>
@@ -385,7 +385,7 @@ export default function ConsigneeShareScreen() {
         {/* HANDOVER TEMPERATURE AUDIT ROW */}
         <View style={ss.auditCard}>
           <View style={ss.auditHeader}>
-            <Text style={ss.auditTitle}>HANDOVER TEMPERATURE AUDIT</Text>
+            <Text style={ss.auditTitle}>Handover temperature audit</Text>
             <View style={ss.auditStatusPill}>
               <Text style={ss.auditStatusText}>{auditStatusLabel}</Text>
             </View>
@@ -393,12 +393,12 @@ export default function ConsigneeShareScreen() {
 
           <View style={ss.auditGrid}>
             <View style={ss.auditBox}>
-              <Text style={ss.auditBoxLabel}>HANDOVER PROBE READING</Text>
+              <Text style={ss.auditBoxLabel}>Handover probe reading</Text>
               <Text style={ss.auditBoxValBlue}>{probeTemp}</Text>
               <Text style={ss.auditBoxSub}>Dock calibrated probe</Text>
             </View>
             <View style={ss.auditBox}>
-              <Text style={ss.auditBoxLabel}>CHAMBER SENSOR READING</Text>
+              <Text style={ss.auditBoxLabel}>Chamber sensor reading</Text>
               <Text style={ss.auditBoxValTeal}>{chamberTemp}</Text>
               <Text style={ss.auditBoxSub}>GeoTracker BLE Sensor</Text>
             </View>
@@ -499,7 +499,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: 'rgba(255,255,255,0.75)',
-    letterSpacing: 1,
+    letterSpacing: 0.2,
     textTransform: 'uppercase',
   },
   headerTitle: {
@@ -531,7 +531,7 @@ const ss = StyleSheet.create({
   welcomeLabel: {
     fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 0.2,
     color: '#0284C7',
     textTransform: 'uppercase',
   },
@@ -584,7 +584,7 @@ const ss = StyleSheet.create({
     fontSize: 11.5,
     fontWeight: '900',
     color: C.primary,
-    letterSpacing: 1,
+    letterSpacing: 0.2,
   },
   otpSubLabel: {
     fontSize: 13,
@@ -636,7 +636,7 @@ const ss = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
     marginBottom: 10,
   },
   urlRow: {
@@ -726,7 +726,7 @@ const ss = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: '900',
     color: C.ink,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   auditStatusPill: {
     backgroundColor: '#D1FAE5',

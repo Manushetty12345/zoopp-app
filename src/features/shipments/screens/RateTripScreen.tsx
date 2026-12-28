@@ -27,10 +27,10 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
 };
@@ -199,7 +199,7 @@ export default function RateTripScreen() {
                   </Text>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={ss.driverLabel}>VERIFIED REEFER PARTNER</Text>
+                  <Text style={ss.driverLabel}>Verified reefer partner</Text>
                   <Text style={ss.cardTitle}>
                     {driverName ? `Delivery by ${driverName}` : 'Your Submitted Trip Rating'}
                   </Text>
@@ -224,7 +224,7 @@ export default function RateTripScreen() {
               const hygieneMeta = getHygieneMeta(existingRating.hygieneGradeObserved);
               return (
                 <View style={ss.card}>
-                  <Text style={ss.ratedSectionLabel}>REEFER HYGIENE</Text>
+                  <Text style={ss.ratedSectionLabel}>Reefer hygiene</Text>
                   <View
                     style={[
                       ss.ratedGradePill,
@@ -255,7 +255,7 @@ export default function RateTripScreen() {
 
             {!!existingRating.feedback && (
               <View style={ss.card}>
-                <Text style={ss.ratedSectionLabel}>DESCRIPTION</Text>
+                <Text style={ss.ratedSectionLabel}>Description</Text>
                 <View style={ss.ratedFeedbackBox}>
                   <Text style={ss.ratedFeedbackText}>"{existingRating.feedback}"</Text>
                 </View>
@@ -322,7 +322,7 @@ export default function RateTripScreen() {
           <>
             {/* Vehicle Hygiene Audit */}
             <View style={ss.card}>
-              <Text style={ss.ratedSectionLabel}>REEFER CHAMBER HYGIENE</Text>
+              <Text style={ss.ratedSectionLabel}>Reefer chamber hygiene</Text>
               <Text style={ss.cardSub}>Select observed container cleanliness</Text>
 
               <View style={ss.hygieneRow}>
@@ -364,7 +364,7 @@ export default function RateTripScreen() {
 
             {/* Delivery Highlights (Tags) */}
             <View style={ss.card}>
-              <Text style={ss.ratedSectionLabel}>DELIVERY HIGHLIGHTS (OPTIONAL)</Text>
+              <Text style={ss.ratedSectionLabel}>Delivery highlights (optional)</Text>
               <View style={ss.tagsGrid}>
                 {TAG_OPTIONS.map((t) => {
                   const isSelected = selectedTags.includes(t.id);
@@ -388,7 +388,7 @@ export default function RateTripScreen() {
             {/* Written Feedback */}
             <View style={ss.card}>
               <View style={ss.feedbackHeaderRow}>
-                <Text style={ss.ratedSectionLabel}>DESCRIPTION &amp; REMARKS (OPTIONAL)</Text>
+                <Text style={ss.ratedSectionLabel}>Description &amp; remarks (optional)</Text>
                 <Text style={ss.charCount}>{feedback.length}/250</Text>
               </View>
               <TextInput
@@ -495,10 +495,10 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: C.primary,
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
     marginBottom: 2,
   },
-  bookingTag: { fontSize: 9.5, fontWeight: '800', color: C.primary, letterSpacing: 0.8, marginBottom: 4 },
+  bookingTag: { fontSize: 9.5, fontWeight: '800', color: C.primary, letterSpacing: 0.2, marginBottom: 4 },
   cardTitle: { fontSize: 15.5, fontWeight: '800', color: C.ink },
   cardSub: { fontSize: 12, color: C.muted, marginTop: 2, marginBottom: 14, lineHeight: 17 },
 
@@ -691,7 +691,7 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
     marginBottom: 10,
   },
   ratedGradePill: {

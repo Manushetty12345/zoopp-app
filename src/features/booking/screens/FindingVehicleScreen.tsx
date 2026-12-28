@@ -32,10 +32,10 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -309,7 +309,7 @@ export default function FindingVehicleScreen() {
           {/* Countdown Clock */}
           <View style={ss.timerRow}>
             <Text style={ss.timerText}>{mm}:{ss2}</Text>
-            <Text style={ss.timerLabel}>TIME REMAINING</Text>
+            <Text style={ss.timerLabel}>Time remaining</Text>
           </View>
 
           {/* Wave Progress Bar */}
@@ -326,7 +326,7 @@ export default function FindingVehicleScreen() {
           <View style={ss.complianceHeader}>
             <Text style={ss.complianceTitle}>Dispatch Verification Checks</Text>
             <View style={ss.activePill}>
-              <Text style={ss.activePillText}>AUTOMATED</Text>
+              <Text style={ss.activePillText}>Automated</Text>
             </View>
           </View>
 
@@ -412,8 +412,8 @@ export default function FindingVehicleScreen() {
         {/* Fallback & Contingency Actions (Screen 11 APIs) */}
         <View style={ss.fallbackCard}>
           <View style={ss.fallbackTitleRow}>
-            <Text style={ss.fallbackHeader}>IF NO DRIVER RESPONDS IN 2 MINS</Text>
-            <Text style={ss.fallbackTag}>GUARANTEED SLA</Text>
+            <Text style={ss.fallbackHeader}>If no driver responds in 2 mins</Text>
+            <Text style={ss.fallbackTag}>Guaranteed SLA</Text>
           </View>
           <Text style={ss.fallbackDesc}>
             Select a contingency action to guarantee immediate vehicle assignment or full refund.
@@ -472,7 +472,7 @@ export default function FindingVehicleScreen() {
             <View style={ss.opsInfoCard}>
               <View style={ss.opsInfoRow}>
                 <Text style={ss.opsInfoLabel}>Priority Status:</Text>
-                <Text style={ss.opsInfoValHighlight}>HIGH PRIORITY</Text>
+                <Text style={ss.opsInfoValHighlight}>High priority</Text>
               </View>
               <View style={ss.opsInfoRow}>
                 <Text style={ss.opsInfoLabel}>Toll-Free Direct Line:</Text>
@@ -581,7 +581,7 @@ const ss = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerSub: { fontSize: 10, fontWeight: '700', color: 'rgba(255,255,255,0.65)', letterSpacing: 0.8 },
+  headerSub: { fontSize: 10, fontWeight: '700', color: 'rgba(255,255,255,0.65)', letterSpacing: 0.2 },
   headerTitle: { fontSize: 18, fontWeight: '800', color: C.white, letterSpacing: -0.4 },
   headerRight: { alignItems: 'center', justifyContent: 'center' },
   logoImage: { width: 40, height: 40 },
@@ -616,7 +616,7 @@ const ss = StyleSheet.create({
     marginBottom: 10,
   },
   waveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: C.primary },
-  wavePillText: { fontSize: 9.5, fontWeight: '900', color: C.primary, letterSpacing: 0.6 },
+  wavePillText: { fontSize: 9.5, fontWeight: '900', color: C.primary, letterSpacing: 0.2 },
   radarTitle: { fontSize: 23, fontWeight: '900', color: C.ink, marginBottom: 6, letterSpacing: -0.3 },
   radarSub: {
     fontSize: 13.5,
@@ -639,7 +639,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.9,
+    letterSpacing: 0.2,
     marginTop: 0,
   },
   waveTrack: {
@@ -689,7 +689,7 @@ const ss = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: 999,
   },
-  activePillText: { fontSize: 9.5, fontWeight: '900', color: C.green, letterSpacing: 0.4 },
+  activePillText: { fontSize: 9.5, fontWeight: '900', color: C.green, letterSpacing: 0.2 },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   checkIconPill: {
     width: 22,
@@ -748,7 +748,7 @@ const ss = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 4,
   },
-  fallbackHeader: { fontSize: 11, fontWeight: '900', color: C.muted, letterSpacing: 0.6 },
+  fallbackHeader: { fontSize: 11, fontWeight: '900', color: C.muted, letterSpacing: 0.2 },
   fallbackTag: {
     fontSize: 8.5,
     fontWeight: '800',
@@ -821,7 +821,7 @@ const ss = StyleSheet.create({
     borderRadius: 20,
     marginBottom: 8,
   },
-  opsBadgeText: { fontSize: 9.5, fontWeight: '900', color: C.yellow, letterSpacing: 0.6 },
+  opsBadgeText: { fontSize: 9.5, fontWeight: '900', color: C.yellow, letterSpacing: 0.2 },
   modalTitle: { fontSize: 20, fontWeight: '800', color: C.ink, marginBottom: 6 },
   modalSub: { fontSize: 12, color: C.muted, lineHeight: 18, marginBottom: 16 },
   opsInfoCard: {

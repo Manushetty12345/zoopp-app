@@ -935,7 +935,7 @@ const styles = StyleSheet.create({
   },
   sub: { fontSize: 15, lineHeight: 22, color: colors.lavender, marginTop: 10, maxWidth: 340 },
 
-  sectionLabel: { fontSize: 13, fontWeight: '700', color: colors.lavender, marginTop: 28, marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.6 },
+  sectionLabel: { fontSize: 13, fontWeight: '700', color: colors.lavender, marginTop: 28, marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.2 },
   entityRow: { flexDirection: 'row', gap: 12 },
   entity: {
     flex: 1,
@@ -966,7 +966,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 12 },
   flex1: { flex: 1 },
 
-  mono: { letterSpacing: 1, fontVariant: ['tabular-nums'] },
+  mono: { letterSpacing: 0.2, fontVariant: ['tabular-nums'] },
 
   footer: {
     paddingHorizontal: 24,

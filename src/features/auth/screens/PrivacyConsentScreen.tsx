@@ -280,9 +280,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 32,
   },
-  sectionTitle: { fontSize: 18, fontWeight: '800', color: colors.white, letterSpacing: -0.2 },
+  sectionTitle: { flex: 1, fontSize: 18, fontWeight: '800', color: colors.white, letterSpacing: -0.2 },
   sectionSub: { fontSize: 13.5, lineHeight: 20, color: colors.lavender, marginTop: 6 },
   pill: {
+    flexShrink: 0,
+    marginLeft: 12,
     borderRadius: 12,
     paddingVertical: 4,
     paddingHorizontal: 10,

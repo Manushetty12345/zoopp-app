@@ -198,11 +198,11 @@ export function StatutoryEwayStep({
               <Text style={ls.sectionSub}>Shipper & receiver GST details for e-LR</Text>
             </View>
             <View style={ls.readyPill}>
-              <Text style={ls.readyPillText}>AUTO-LR READY</Text>
+              <Text style={ls.readyPillText}>Auto-LR ready</Text>
             </View>
           </View>
 
-          <Text style={ls.fieldLabel}>CONSIGNOR GSTIN (SHIPPER) *</Text>
+          <Text style={ls.fieldLabel}>Consignor GSTIN (shipper) *</Text>
           <TextInput
             style={[ls.inputBox, ss.monoFont]}
             value={consignorGstin}
@@ -213,7 +213,7 @@ export function StatutoryEwayStep({
             maxLength={15}
           />
 
-          <Text style={ls.fieldLabel}>CONSIGNEE GSTIN (RECEIVER) *</Text>
+          <Text style={ls.fieldLabel}>Consignee GSTIN (receiver) *</Text>
           <View style={ls.gstinRow}>
             <TextInput
               style={[ls.inputBox, ss.monoFont, { flex: 1, marginBottom: 0 }]}
@@ -259,7 +259,7 @@ export function StatutoryEwayStep({
             </View>
           </View>
 
-          <Text style={ls.fieldLabel}>E-WAY BILL MODE *</Text>
+          <Text style={ls.fieldLabel}>E-way bill mode *</Text>
           <View style={ls.ewbList}>
             {EWB_OPTIONS.map((opt) => {
               const isSel = ewbType === opt.id;
@@ -287,7 +287,7 @@ export function StatutoryEwayStep({
 
           {ewbType === 'existing' ? (
             <>
-              <Text style={ls.fieldLabel}>12-DIGIT E-WAY BILL NUMBER *</Text>
+              <Text style={ls.fieldLabel}>12-digit e-way bill number *</Text>
               <TextInput
                 style={[ls.inputBox, ss.monoFont, { marginBottom: 6 }]}
                 value={ewbNumber}
@@ -305,7 +305,7 @@ export function StatutoryEwayStep({
             <>
               <View style={ss.twoCol}>
                 <View style={{ flex: 1 }}>
-                  <Text style={ls.fieldLabel}>INVOICE NUMBER *</Text>
+                  <Text style={ls.fieldLabel}>Invoice number *</Text>
                   <TextInput
                     style={ls.inputBox}
                     value={invoiceNumber}
@@ -315,7 +315,7 @@ export function StatutoryEwayStep({
                   />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={ls.fieldLabel}>INVOICE DATE *</Text>
+                  <Text style={ls.fieldLabel}>Invoice date *</Text>
                   <TextInput
                     style={ls.inputBox}
                     value={invoiceDate}
@@ -344,7 +344,7 @@ export function StatutoryEwayStep({
                   </View>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={ls.fieldLabel}>HSN CODE *</Text>
+                  <Text style={ls.fieldLabel}>HSN code *</Text>
                   <TextInput
                     style={[ls.inputBox, ss.monoFont]}
                     value={hsnCode}
@@ -384,7 +384,7 @@ export function StatutoryEwayStep({
 
           <View style={ls.sectionDivider} />
 
-          <Text style={ls.fieldLabel}>CONSIGNEE MOBILE FOR HANDOVER OTP *</Text>
+          <Text style={ls.fieldLabel}>Consignee mobile for handover OTP *</Text>
           <TextInput
             style={[ls.inputBox, ss.monoFont, { marginBottom: 6 }]}
             value={consigneeMobile}
@@ -464,14 +464,14 @@ const createLocalStyles = (C: any) =>
       fontSize: 10,
       fontWeight: '900',
       color: C.green,
-      letterSpacing: 0.5,
+      letterSpacing: 0.2,
     },
 
     fieldLabel: {
       fontSize: 11,
       fontWeight: '800',
       color: '#475569',
-      letterSpacing: 0.6,
+      letterSpacing: 0.2,
       marginBottom: 6,
       marginTop: 4,
     },

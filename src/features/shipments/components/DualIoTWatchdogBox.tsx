@@ -24,7 +24,7 @@ export default function DualIoTWatchdogBox({
     <View style={ss.box}>
       <View style={ss.header}>
         <View>
-          <Text style={ss.title}>DUAL-LAYER TELEMATICS WATCHDOG</Text>
+          <Text style={ss.title}>Dual-layer telematics watchdog</Text>
           <Text style={ss.sub}>BLE Reefer Probe + Driver OBD Telematics</Text>
         </View>
         <View style={ss.syncPill}>
@@ -35,19 +35,19 @@ export default function DualIoTWatchdogBox({
 
       <View style={ss.grid}>
         <View style={ss.item}>
-          <Text style={ss.label}>GEO-TRACKER BLE</Text>
+          <Text style={ss.label}>Geo-tracker BLE</Text>
           <Text style={ss.val}>{bleTrackerId}</Text>
         </View>
         <View style={ss.item}>
-          <Text style={ss.label}>SENSOR SAMPLING</Text>
+          <Text style={ss.label}>Sensor sampling</Text>
           <Text style={ss.val}>{samplingInterval}</Text>
         </View>
         <View style={ss.item}>
-          <Text style={ss.label}>GPS DRIFT WATCHDOG</Text>
+          <Text style={ss.label}>GPS drift watchdog</Text>
           <Text style={[ss.val, { color: '#C9E86B' }]}>{mismatchDistance}</Text>
         </View>
         <View style={ss.item}>
-          <Text style={ss.label}>CHAMBER SENSOR</Text>
+          <Text style={ss.label}>Chamber sensor</Text>
           <Text style={[ss.val, { color: '#38BDF8' }]}>{ambientProbeTemp}</Text>
         </View>
       </View>
@@ -75,7 +75,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: '#A8C4C6',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   sub: { fontSize: 11, color: '#FFFFFF', marginTop: 2 },
   syncPill: {

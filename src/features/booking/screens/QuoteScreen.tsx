@@ -336,7 +336,7 @@ export function QuotePaymentStep({
         <View style={ls.priceLockLeft}>
           <View style={ls.priceLockBadge}>
             <LockIcon color={C.yellow} size={13} />
-            <Text style={ls.priceLockBadgeText}>15-MIN PRICE LOCK</Text>
+            <Text style={ls.priceLockBadgeText}>15-min price lock</Text>
           </View>
           <Text style={ls.priceLockTitle}>Rate Guaranteed</Text>
           <Text style={ls.priceLockSub}>Protected against live spot market surge</Text>
@@ -345,7 +345,7 @@ export function QuotePaymentStep({
           <Text style={ls.priceLockTime}>
             {mins}:{secs}
           </Text>
-          <Text style={ls.priceLockUnit}>MINS LEFT</Text>
+          <Text style={ls.priceLockUnit}>Mins left</Text>
         </View>
       </View>
 
@@ -361,7 +361,7 @@ export function QuotePaymentStep({
             </Text>
           </View>
           <View style={ls.guaranteedPill}>
-            <Text style={ls.guaranteedPillText}>GUARANTEED</Text>
+            <Text style={ls.guaranteedPillText}>Guaranteed</Text>
           </View>
         </View>
 
@@ -404,7 +404,7 @@ export function QuotePaymentStep({
             <Text style={ls.sectionSub}>Instant checkout with 256-bit encryption</Text>
           </View>
           <View style={ls.settlementPill}>
-            <Text style={ls.settlementPillText}>SETTLEMENT</Text>
+            <Text style={ls.settlementPillText}>Settlement</Text>
           </View>
         </View>
 
@@ -546,7 +546,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 10,
       fontWeight: '900',
       color: C.yellow,
-      letterSpacing: 0.6,
+      letterSpacing: 0.2,
     },
     priceLockTitle: {
       fontSize: 15.5,
@@ -579,7 +579,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 9,
       fontWeight: '800',
       color: '#9333EA',
-      letterSpacing: 0.6,
+      letterSpacing: 0.2,
       marginTop: 1,
     },
 
@@ -627,7 +627,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 10,
       fontWeight: '900',
       color: C.green,
-      letterSpacing: 0.5,
+      letterSpacing: 0.2,
     },
     settlementPill: {
       backgroundColor: '#FAF5FF',
@@ -641,7 +641,7 @@ const createLocalStyles = (C: any) =>
       fontSize: 10,
       fontWeight: '900',
       color: C.primary,
-      letterSpacing: 0.5,
+      letterSpacing: 0.2,
     },
 
     loadingWrap: {

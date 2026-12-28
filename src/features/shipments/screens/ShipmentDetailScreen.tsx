@@ -21,10 +21,10 @@ const C = {
   primaryDeep: '#2A0245',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -178,7 +178,7 @@ export default function ShipmentDetailScreen() {
                 <View style={ss.routeRow}>
                   <View style={ss.dotOrigin} />
                   <View style={{ flex: 1 }}>
-                    <Text style={ss.nodeLabel}>PICKUP ORIGIN</Text>
+                    <Text style={ss.nodeLabel}>Pickup origin</Text>
                     <Text style={ss.nodeVal}>
                       {routeData?.origin?.address || routeData?.origin?.label || 'Origin Hub'}
                     </Text>
@@ -187,7 +187,7 @@ export default function ShipmentDetailScreen() {
                 <View style={ss.routeRow}>
                   <View style={ss.dotDest} />
                   <View style={{ flex: 1 }}>
-                    <Text style={ss.nodeLabel}>DELIVERY DOCK</Text>
+                    <Text style={ss.nodeLabel}>Delivery dock</Text>
                     <Text style={ss.nodeVal}>
                       {routeData?.destination?.address ||
                         routeData?.destination?.label ||
@@ -206,10 +206,10 @@ export default function ShipmentDetailScreen() {
 
             {/* Cold-Chain & Temperature Summary */}
             <View style={ss.card}>
-              <Text style={ss.sectionLabel}>COLD-CHAIN SUMMARY</Text>
+              <Text style={ss.sectionLabel}>Cold-chain summary</Text>
               <View style={ss.metricsGrid}>
                 <View style={ss.metricBox}>
-                  <Text style={ss.metricLabel}>TARGET SETPOINT</Text>
+                  <Text style={ss.metricLabel}>Target setpoint</Text>
                   <Text style={ss.metricValue}>
                     {confirmData?.preCooling?.targetTempC != null
                       ? `${Number(confirmData.preCooling.targetTempC)}°C`
@@ -217,7 +217,7 @@ export default function ShipmentDetailScreen() {
                   </Text>
                 </View>
                 <View style={ss.metricBox}>
-                  <Text style={ss.metricLabel}>CHAMBER TEMP</Text>
+                  <Text style={ss.metricLabel}>Chamber temp</Text>
                   <Text style={ss.metricValue}>
                     {confirmData?.preCooling?.currentTempC != null
                       ? `${Number(confirmData.preCooling.currentTempC).toFixed(1)}°C`
@@ -241,7 +241,7 @@ export default function ShipmentDetailScreen() {
                   </Text>
                 </View>
                 <View style={ss.metricBox}>
-                  <Text style={ss.metricLabel}>EXCURSIONS</Text>
+                  <Text style={ss.metricLabel}>Excursions</Text>
                   <Text
                     style={[
                       ss.metricValue,
@@ -293,7 +293,7 @@ export default function ShipmentDetailScreen() {
 
             {/* Milestones */}
             <View style={ss.card}>
-              <Text style={ss.sectionLabel}>TRIP MILESTONES</Text>
+              <Text style={ss.sectionLabel}>Trip milestones</Text>
               {milestones.length === 0 ? (
                 <Text style={{ fontSize: 12, color: C.muted }}>No milestones recorded.</Text>
               ) : (
@@ -395,7 +395,7 @@ const ss = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerSub: { fontSize: 9.5, fontWeight: '800', color: 'rgba(255,255,255,0.75)', letterSpacing: 1 },
+  headerSub: { fontSize: 9.5, fontWeight: '800', color: 'rgba(255,255,255,0.75)', letterSpacing: 0.2 },
   headerTitle: { fontSize: 20, fontWeight: '900', color: C.white, letterSpacing: -0.3 },
   headerRight: { padding: 4, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.12)' },
   headerLogo: { width: 38, height: 38 },
@@ -423,7 +423,7 @@ const ss = StyleSheet.create({
   routeRow: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   dotOrigin: { width: 11, height: 11, borderRadius: 5.5, backgroundColor: C.primary, marginTop: 5 },
   dotDest: { width: 11, height: 11, borderRadius: 5.5, backgroundColor: '#D97706', marginTop: 5 },
-  nodeLabel: { fontSize: 10.5, fontWeight: '800', color: C.muted, letterSpacing: 0.5 },
+  nodeLabel: { fontSize: 10.5, fontWeight: '800', color: C.muted, letterSpacing: 0.2 },
   nodeVal: { fontSize: 13.5, fontWeight: '700', color: C.ink, marginTop: 2, lineHeight: 20 },
   distLine: {
     fontSize: 13,
@@ -434,7 +434,7 @@ const ss = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#F1F5F9',
   },
-  sectionLabel: { fontSize: 11.5, fontWeight: '900', color: C.muted, letterSpacing: 0.7, marginBottom: 12 },
+  sectionLabel: { fontSize: 11.5, fontWeight: '900', color: C.muted, letterSpacing: 0.2, marginBottom: 12 },
   driverRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   driverAvatar: {
     width: 48,
@@ -467,7 +467,7 @@ const ss = StyleSheet.create({
     borderRadius: 14,
     padding: 13,
   },
-  metricLabel: { fontSize: 10, fontWeight: '800', color: C.muted, letterSpacing: 0.5 },
+  metricLabel: { fontSize: 10, fontWeight: '800', color: C.muted, letterSpacing: 0.2 },
   metricValue: { fontSize: 16.5, fontWeight: '900', color: C.ink, marginTop: 4 },
   mileRow: { flexDirection: 'row', gap: 12, alignItems: 'stretch' },
   mileRail: { alignItems: 'center', width: 22 },

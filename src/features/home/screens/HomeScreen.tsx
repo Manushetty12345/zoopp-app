@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { io, Socket } from 'socket.io-client';
-import { colors } from '../../../theme';
+import { colors, fontSize, fontWeight, spacing, radius, shadow, touchTarget } from '../../../theme';
 import { API_BASE } from '../../../shared/services/apiClient';
 import { storage } from '../../../shared/services/storage';
 import { useAuth } from '../../auth/store/authStore';
@@ -62,6 +62,19 @@ function PlusIcon({ size = 15, color = colors.white }: { size?: number; color?: 
         stroke={color}
         strokeWidth={2.6}
         strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function TruckIcon() {
+  return (
+    <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+      <Path
+        d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"
+        stroke={colors.primary}
+        strokeWidth={1.8}
         strokeLinejoin="round"
       />
     </Svg>
@@ -334,18 +347,18 @@ export default function HomeScreen() {
     ? rawUserName.trim().split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase()
     : 'ZP';
 
+  const firstName = rawUserName ? rawUserName.trim().split(/\s+/)[0] : '';
+
   return (
     <View style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
 
-      {/* Header */}
-      <View style={[styles.header, { paddingTop: Math.max(insets.top, 14), paddingBottom: 14 }]}>
-        <View style={styles.headerBrand}>
-          <Text style={styles.headerTitle}>zoopp</Text>
-        </View>
+      {/* Top bar */}
+      <View style={[styles.header, { paddingTop: Math.max(insets.top, 14) }]}>
+        <Text style={styles.headerTitle}>zoopp</Text>
         <View style={styles.headerActions}>
           <TouchableOpacity
-            style={styles.headerBellBtn}
+            style={styles.headerIconBtn}
             activeOpacity={0.75}
             accessibilityRole="button"
             accessibilityLabel="Notifications"
@@ -378,120 +391,156 @@ export default function HomeScreen() {
           />
         }>
 
-        {/* Executive Operations Hero Card */}
-        <View style={styles.heroBanner}>
-          <View style={{ flex: 1, marginRight: 12 }}>
-            <View style={styles.liveTagRow}>
-              <View style={styles.liveTagDot} />
-              <Text style={styles.welcomeLabel}>LIVE COLD-CHAIN FLEET</Text>
+        {/* Greeting on purple */}
+        <View style={styles.hero}>
+          <Text style={styles.heroGreeting} numberOfLines={1}>
+            {firstName ? `Hello, ${firstName}` : 'Welcome back'}
+          </Text>
+          <Text style={styles.heroSub}>Book a reefer truck in minutes</Text>
+        </View>
+
+        {/* Booking card — like the "Where to?" box in ride apps */}
+        <View style={styles.bookCard}>
+          <Text style={styles.bookCardTitle}>Where are you shipping?</Text>
+
+          <TouchableOpacity
+            style={styles.routeBox}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Start a booking"
+            onPress={() => navigation.navigate('Book')}>
+            <View style={styles.routeRow}>
+              <View style={styles.pickupDot} />
+              <Text style={styles.routePlaceholder}>Pickup location</Text>
             </View>
-            <Text style={styles.welcomeName} numberOfLines={1}>
-              {rawUserName ? `Hello, ${rawUserName.trim().split(/\s+/)[0]}` : 'Operations Overview'}
-            </Text>
-            <Text style={styles.welcomeSub}>
-              Book reefer trucks &amp; track live SLA telemetry
-            </Text>
-          </View>
+            <View style={styles.routeConnector} />
+            <View style={styles.routeDivider} />
+            <View style={styles.routeRow}>
+              <View style={styles.dropSquare} />
+              <Text style={styles.routePlaceholder}>Drop location</Text>
+            </View>
+          </TouchableOpacity>
+
           <TouchableOpacity
             style={styles.btnPrimary}
             activeOpacity={0.85}
+            accessibilityRole="button"
             onPress={() => navigation.navigate('Book')}>
-            <PlusIcon size={16} color={colors.primaryDeep} />
-            <Text style={styles.btnPrimaryText}>Book FTL</Text>
+            <PlusIcon size={18} color={colors.primaryDeep} />
+            <Text style={styles.btnPrimaryText}>Book FTL reefer truck</Text>
           </TouchableOpacity>
         </View>
 
-        {/* KPI Stats Grid */}
-        <KpiGrid items={kpis} />
-
-        {/* Active Shipments in Motion */}
-        {/* Active Shipments in Motion — only shown when there is at least one */}
-        {shipments.length > 0 && (
+        <View style={styles.body}>
+          {/* Active shipments */}
           <View style={styles.sectionHeader}>
             <View style={styles.sectionTitleRow}>
-              <View style={styles.livePulseDot} />
-              <Text style={styles.sectionTitle}>Active Shipments in Motion</Text>
+              {shipments.length > 0 && <View style={styles.livePulseDot} />}
+              <Text style={styles.sectionTitle}>Active shipments</Text>
             </View>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('Shipments')}
-              activeOpacity={0.7}>
-              <View style={styles.viewAllRow}>
-                <Text style={styles.viewAllText}>View all ({activeCount})</Text>
-                <ArrowRightIcon />
-              </View>
-            </TouchableOpacity>
+            {shipments.length > 0 && (
+              <TouchableOpacity
+                onPress={() => navigation.navigate('Shipments')}
+                activeOpacity={0.7}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                <View style={styles.viewAllRow}>
+                  <Text style={styles.viewAllText}>View all ({activeCount})</Text>
+                  <ArrowRightIcon />
+                </View>
+              </TouchableOpacity>
+            )}
           </View>
-        )}
 
-        {shipments.map((shipment) => (
-          <ShipmentMotionCard
-            key={shipment.id}
-            item={shipment}
-            onTrack={() => {
-              try {
-                if (shipment.status === 'searching' || shipment.status === 'escalated_to_ops') {
-                  navigation.navigate('Book', {
-                    screen: 'FindingVehicle',
-                    params: { bookingId: shipment.id },
-                  });
-                } else {
+          {shipments.length === 0 && (
+            <View style={styles.emptyCard}>
+              <View style={styles.emptyIcon}>
+                <TruckIcon />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.emptyTitle}>No active shipments</Text>
+                <Text style={styles.emptySub}>
+                  Your trucks on the road will show here with live temperature.
+                </Text>
+              </View>
+            </View>
+          )}
+
+          {shipments.map((shipment) => (
+            <ShipmentMotionCard
+              key={shipment.id}
+              item={shipment}
+              onTrack={() => {
+                try {
+                  if (shipment.status === 'searching' || shipment.status === 'escalated_to_ops') {
+                    navigation.navigate('Book', {
+                      screen: 'FindingVehicle',
+                      params: { bookingId: shipment.id },
+                    });
+                  } else {
+                    navigation.navigate('Shipments', {
+                      screen: 'TrackLive',
+                      params: { bookingId: shipment.id || shipment.shipmentNumber },
+                    });
+                  }
+                } catch {
+                  navigation.navigate('Shipments');
+                }
+              }}
+              onConsignee={() => {
+                try {
                   navigation.navigate('Shipments', {
-                    screen: 'TrackLive',
+                    screen: 'ConsigneeShare',
                     params: { bookingId: shipment.id || shipment.shipmentNumber },
                   });
+                } catch {
+                  navigation.navigate('Shipments');
                 }
-              } catch {
-                navigation.navigate('Shipments');
-              }
-            }}
-            onConsignee={() => {
-              try {
-                navigation.navigate('Shipments', {
-                  screen: 'ConsigneeShare',
-                  params: { bookingId: shipment.id || shipment.shipmentNumber },
-                });
-              } catch {
-                navigation.navigate('Shipments');
-              }
-            }}
-          />
-        ))}
+              }}
+            />
+          ))}
 
-        {/* Quick Operations */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Quick Operations</Text>
-        </View>
-        <View style={styles.quickGrid}>
-          <QuickOpTile
-            variant="booking"
-            onPress={() => navigation.navigate('Book')}
-          />
-          <QuickOpTile
-            variant="consignee"
-            onPress={() => {
-              if (shipments[0]?.id) {
-                (navigation as any).navigate('ConsigneeShare', {
-                  bookingId: shipments[0].id,
+          {/* Overview numbers */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Your overview</Text>
+          </View>
+          <KpiGrid items={kpis} />
+
+          {/* Quick actions */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Quick actions</Text>
+          </View>
+          <View style={styles.quickGrid}>
+            <QuickOpTile
+              variant="booking"
+              onPress={() => navigation.navigate('Book')}
+            />
+            <QuickOpTile
+              variant="consignee"
+              onPress={() => {
+                if (shipments[0]?.id) {
+                  (navigation as any).navigate('ConsigneeShare', {
+                    bookingId: shipments[0].id,
+                  });
+                } else {
+                  navigation.navigate('Shipments');
+                }
+              }}
+            />
+            <QuickOpTile
+              variant="docs"
+              onPress={() => {
+                (navigation as any).navigate('DocumentsVault', {
+                  initialCategory: 'all',
                 });
-              } else {
-                navigation.navigate('Shipments');
-              }
-            }}
-          />
-          <QuickOpTile
-            variant="docs"
-            onPress={() => {
-              (navigation as any).navigate('DocumentsVault', {
-                initialCategory: 'all',
-              });
-            }}
-          />
-          <QuickOpTile
-            variant="claim"
-            onPress={() => {
-              (navigation as any).navigate('Claims');
-            }}
-          />
+              }}
+            />
+            <QuickOpTile
+              variant="claim"
+              onPress={() => {
+                (navigation as any).navigate('Claims');
+              }}
+            />
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -503,26 +552,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
+
+  // Top bar
   header: {
     backgroundColor: colors.primary,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 18,
-    elevation: 4,
-    shadowColor: colors.primaryDeep,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-  },
-  headerBrand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  logoImage: {
-    width: 32,
-    height: 32,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.sm,
   },
   headerTitle: {
     color: colors.white,
@@ -533,167 +571,223 @@ const styles = StyleSheet.create({
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: spacing.sm,
   },
-  headerBellBtn: {
-    position: 'relative',
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+  headerIconBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceOnPrimaryStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeDot: {
     position: 'absolute',
-    top: 7,
-    right: 8,
-    width: 9,
-    height: 9,
-    borderRadius: 4.5,
+    top: 9,
+    right: 10,
+    width: 10,
+    height: 10,
+    borderRadius: radius.pill,
     backgroundColor: colors.accentYellow,
-    borderWidth: 1.5,
+    borderWidth: 2,
     borderColor: colors.primary,
   },
   avatarBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    width: 44,
+    height: 44,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceOnPrimaryStrong,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.8,
+    borderWidth: 2,
     borderColor: colors.accentYellow,
   },
   avatarText: {
     color: colors.white,
-    fontSize: 14,
+    fontSize: fontSize.body,
     fontWeight: '900',
   },
+
   scroll: {
     flex: 1,
   },
   scrollContent: {
-    padding: 16,
-    paddingBottom: 44,
+    paddingBottom: spacing.xxl + spacing.lg,
   },
-  heroBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: colors.white,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    padding: 16,
-    marginBottom: 16,
-    elevation: 3,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
+
+  // Purple greeting area
+  hero: {
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: 72, // room for the booking card to overlap
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
   },
-  liveTagRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginBottom: 3,
-  },
-  liveTagDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 3.5,
-    backgroundColor: '#10B981',
-  },
-  welcomeLabel: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    color: colors.primary,
-    letterSpacing: 0.9,
-  },
-  welcomeName: {
-    fontSize: 22,
+  heroGreeting: {
+    color: colors.white,
+    fontSize: fontSize.heading,
     fontWeight: '900',
-    color: colors.primaryDeep,
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
   },
-  welcomeSub: {
-    fontSize: 12.5,
-    color: '#64748B',
-    fontWeight: '600',
-    marginTop: 2,
+  heroSub: {
+    color: colors.lavender,
+    fontSize: fontSize.bodyLarge,
+    fontWeight: fontWeight.medium,
+    marginTop: spacing.xs,
+  },
+
+  // Booking card
+  bookCard: {
+    backgroundColor: colors.white,
+    borderRadius: 20,
+    marginHorizontal: spacing.lg,
+    marginTop: -56,
+    padding: spacing.lg,
+    ...shadow.card,
+    elevation: 6,
+  },
+  bookCardTitle: {
+    fontSize: fontSize.bodyLarge + 2,
+    fontWeight: fontWeight.bold,
+    color: colors.text,
+    marginBottom: spacing.md,
+  },
+  routeBox: {
+    backgroundColor: colors.background,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  routeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: touchTarget,
+  },
+  pickupDot: {
+    width: 12,
+    height: 12,
+    borderRadius: radius.pill,
+    backgroundColor: colors.success,
+  },
+  dropSquare: {
+    width: 12,
+    height: 12,
+    borderRadius: 2,
+    backgroundColor: colors.accent,
+  },
+  routeConnector: {
+    position: 'absolute',
+    left: spacing.md + 5,
+    top: 32,
+    width: 2,
+    height: 32,
+    backgroundColor: colors.divider,
+  },
+  routeDivider: {
+    height: 1,
+    backgroundColor: colors.border,
+    marginLeft: 24,
+  },
+  routePlaceholder: {
+    fontSize: fontSize.bodyLarge,
+    color: colors.textMuted,
+    fontWeight: fontWeight.medium,
   },
   btnPrimary: {
     backgroundColor: colors.accentYellow,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 15,
-    paddingVertical: 11,
-    borderRadius: 13,
-    elevation: 2,
+    justifyContent: 'center',
+    gap: spacing.sm,
+    minHeight: 52,
+    borderRadius: radius.md,
   },
   btnPrimaryText: {
     color: colors.primaryDeep,
-    fontSize: 14,
+    fontSize: fontSize.bodyLarge,
     fontWeight: '900',
+  },
+
+  // Content below the card
+  body: {
+    paddingHorizontal: spacing.lg,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 22,
-    marginBottom: 12,
+    marginTop: spacing.xl,
+    marginBottom: spacing.md,
   },
   sectionTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: spacing.sm,
   },
   livePulseDot: {
-    width: 9,
-    height: 9,
-    borderRadius: 4.5,
-    backgroundColor: '#10B981',
+    width: 10,
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.success,
   },
   sectionTitle: {
-    fontSize: 17,
+    fontSize: fontSize.title,
     fontWeight: '900',
-    color: colors.primaryDeep,
+    color: colors.text,
+    letterSpacing: -0.2,
   },
   viewAllRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(111,3,166,0.08)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
+    gap: spacing.xs,
+    backgroundColor: colors.primaryLight,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
   },
   viewAllText: {
-    fontSize: 12.5,
-    fontWeight: '800',
+    fontSize: fontSize.caption + 1,
+    fontWeight: fontWeight.bold,
     color: colors.primary,
   },
   quickGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: spacing.md,
   },
+
+  // Empty state
   emptyCard: {
-    backgroundColor: colors.white,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E8ECF0',
-    padding: 20,
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.md,
+    backgroundColor: colors.white,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.lg,
   },
-  emptyTitle: { fontSize: 15, fontWeight: '800', color: colors.primaryDeep },
+  emptyIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyTitle: {
+    fontSize: fontSize.bodyLarge,
+    fontWeight: fontWeight.bold,
+    color: colors.text,
+  },
   emptySub: {
-    fontSize: 12.5,
-    color: '#64748B',
-    marginTop: 6,
-    textAlign: 'center',
-    lineHeight: 18,
+    fontSize: fontSize.body,
+    color: colors.textMuted,
+    marginTop: 2,
+    lineHeight: 20,
   },
 });

@@ -27,12 +27,12 @@ export default function PriceLockCard({
       {/* Price Lock Banner */}
       <View style={ss.banner}>
         <View>
-          <Text style={ss.bannerLabel}>15-MIN GUARANTEED PRICE LOCK</Text>
+          <Text style={ss.bannerLabel}>15-min guaranteed price lock</Text>
           <Text style={ss.bannerSub}>Rate locked against spot fluctuations</Text>
         </View>
         <View>
           <Text style={ss.timer}>{countdownText}</Text>
-          <Text style={ss.timerUnit}>MINUTES LEFT</Text>
+          <Text style={ss.timerUnit}>Minutes left</Text>
         </View>
       </View>
 

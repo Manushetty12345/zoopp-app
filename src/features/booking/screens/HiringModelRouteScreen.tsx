@@ -46,10 +46,10 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   cardBg: '#FFFFFF',
   teal: '#0C827D',
   green: '#059669',
@@ -822,16 +822,18 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
   const Header = () => (
     <View style={[ss.header, { paddingTop: Math.max(insets.top, 14), paddingBottom: 14 }]}>
       <View style={ss.headerLeft}>
-        <TouchableOpacity
-          style={ss.backBtn}
-          activeOpacity={0.7}
-          onPress={() => {
-            if (step > 1) { setStep(step - 1); }
-            else { navigation.goBack(); }
-          }}
-        >
-          <ChevronLeft color={C.white} />
-        </TouchableOpacity>
+        {step > 1 && (
+          <TouchableOpacity
+            style={ss.backBtn}
+            activeOpacity={0.7}
+            onPress={() => {
+              if (step > 1) { setStep(step - 1); }
+              else { navigation.goBack(); }
+            }}
+          >
+            <ChevronLeft color={C.white} />
+          </TouchableOpacity>
+        )}
         <Text style={ss.headerTitle}>Book Truck</Text>
       </View>
     </View>
@@ -846,7 +848,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
       <View style={ss.card}>
         <View style={ss.cardTitleRow}>
           <Text style={ss.cardTitle}>Hiring Model</Text>
-          <Text style={ss.cardTag}>CONTRACT TYPE</Text>
+          <Text style={ss.cardTag}>Contract type</Text>
         </View>
         <View style={ss.hiringRow}>
           {loadingModels ? (
@@ -894,7 +896,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
                       <View style={ss.hiringTitleTopRow}>
                         <Text
                           style={[ss.hiringTitle, isSel && { color: C.primary }]}
-                          numberOfLines={1}
+                          numberOfLines={3}
                         >
                           {m.label || m.name}
                         </Text>
@@ -917,18 +919,20 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
                         </View>
                       </View>
 
-                      <Text style={ss.hiringDesc} numberOfLines={2}>
+                      <Text style={ss.hiringDesc}>
                         {isDisabled
                           ? 'Tap to request negotiated enterprise rates'
                           : m.description || m.subtitle}
                       </Text>
+
+                      {isDisabled && (
+                        <View style={[ss.hiringRequestPill, ss.hiringRequestPillBelow]}>
+                          <Text style={ss.hiringRequestText}>Request →</Text>
+                        </View>
+                      )}
                     </View>
 
-                    {isDisabled ? (
-                      <View style={ss.hiringRequestPill}>
-                        <Text style={ss.hiringRequestText}>Request →</Text>
-                      </View>
-                    ) : isSel ? (
+                    {isDisabled ? null : isSel ? (
                       <View style={ss.hiringCheck}>
                         <CheckIcon color={C.white} />
                       </View>
@@ -976,7 +980,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
           {/* 1. PICKUP DATE & TIME */}
           <View style={ss.dateTimeTriggerBar}>
             <View>
-              <Text style={[ss.routePointLabel, { marginBottom: 6 }]}>PICKUP DATE *</Text>
+              <Text style={[ss.routePointLabel, { marginBottom: 6 }]}>Pickup date *</Text>
               <TouchableOpacity
                 style={ss.dateTimeBox}
                 activeOpacity={0.8}
@@ -1015,7 +1019,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
             </View>
 
             <View>
-              <Text style={[ss.routePointLabel, { marginBottom: 6 }]}>PICKUP TIME *</Text>
+              <Text style={[ss.routePointLabel, { marginBottom: 6 }]}>Pickup time *</Text>
               <TouchableOpacity
                 style={ss.dateTimeBox}
                 activeOpacity={0.8}
@@ -1060,8 +1064,8 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
             </View>
             <View style={{ flex: 1 }}>
               <View style={ss.stopLabelRow}>
-                <Text style={ss.routePointLabel}>PICKUP POINT *</Text>
-                <Text style={ss.originTag}>TAP TO PICK</Text>
+                <Text style={ss.routePointLabel}>Pickup point *</Text>
+                <Text style={ss.originTag}>Tap to pick</Text>
               </View>
               <TouchableOpacity
                 style={ss.locationPickerTrigger}
@@ -1155,8 +1159,8 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
             </View>
             <View style={{ flex: 1 }}>
               <View style={ss.stopLabelRow}>
-                <Text style={ss.routePointLabel}>DELIVERY POINT *</Text>
-                <Text style={ss.destTag}>TAP TO PICK</Text>
+                <Text style={ss.routePointLabel}>Delivery point *</Text>
+                <Text style={ss.destTag}>Tap to pick</Text>
               </View>
               <TouchableOpacity
                 style={ss.locationPickerTrigger}
@@ -1217,7 +1221,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
                 <Text style={ss.truckTriggerName}>{selectedVehicle.label}</Text>
                 {selectedVehicle.popular && (
                   <View style={ss.popularTag}>
-                    <Text style={ss.popularTagText}>POPULAR</Text>
+                    <Text style={ss.popularTagText}>Popular</Text>
                   </View>
                 )}
               </View>
@@ -1266,7 +1270,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
                           </Text>
                           {vc.popular && (
                             <View style={ss.popularTag}>
-                              <Text style={ss.popularTagText}>POPULAR</Text>
+                              <Text style={ss.popularTagText}>Popular</Text>
                             </View>
                           )}
                         </View>
@@ -1709,7 +1713,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
                   </Text>
                 </View>
 
-                <Text style={ss.inputLabel}>SELECT HOUR</Text>
+                <Text style={ss.inputLabel}>Select hour</Text>
                 <View style={ss.clockGrid}>
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((hr) => {
                     const isSel = pickupHour === hr;
@@ -1731,7 +1735,7 @@ export default function HiringModelRouteScreen({ initialStep = 1 }: { initialSte
                   })}
                 </View>
 
-                <Text style={[ss.inputLabel, { marginTop: 12 }]}>SELECT MINUTE & AM/PM</Text>
+                <Text style={[ss.inputLabel, { marginTop: 12 }]}>Select minute & AM/PM</Text>
                 <View style={ss.clockMinRow}>
                   {['00', '15', '30', '45'].map((min) => {
                     const isSel = pickupMinute === min;
@@ -1974,7 +1978,7 @@ const ss = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
   },
   logoImage: { width: 40, height: 40 },
-  headerSub: { fontSize: 10, fontWeight: '700', color: 'rgba(255,255,255,0.65)', letterSpacing: 0.8 },
+  headerSub: { fontSize: 10, fontWeight: '700', color: 'rgba(255,255,255,0.65)', letterSpacing: 0.2 },
   headerTitle: { fontSize: 20, fontWeight: '900', color: C.white, letterSpacing: 0.1 },
   headerRight: {
     alignItems: 'center',
@@ -2032,7 +2036,7 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '800',
     color: C.primary,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
 
   // Hiring Model Row
@@ -2100,10 +2104,17 @@ const ss = StyleSheet.create({
     borderRadius: 6,
   },
   hiringRequestPill: {
+    flexShrink: 0,
+    marginLeft: 8,
     backgroundColor: '#F3E8FF',
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 9,
+  },
+  hiringRequestPillBelow: {
+    alignSelf: 'flex-start',
+    marginLeft: 0,
+    marginTop: 10,
   },
   hiringRequestText: {
     fontSize: 11,
@@ -2122,7 +2133,7 @@ const ss = StyleSheet.create({
     fontSize: 15,
     fontWeight: '900',
     color: C.ink,
-    flexShrink: 1,
+    width: '100%',
   },
   hiringDesc: {
     fontSize: 12.5,
@@ -2219,7 +2230,7 @@ const ss = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   originTag: {
     fontSize: 10,
@@ -2752,7 +2763,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
     marginTop: 8,
     marginBottom: 4,
   },
@@ -2833,7 +2844,9 @@ const ss = StyleSheet.create({
   },
   backStepBtn: {
     flex: 1,
-    height: 48,
+    minHeight: 52,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: C.border,
@@ -2844,13 +2857,17 @@ const ss = StyleSheet.create({
     gap: 4,
   },
   backStepBtnText: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
     color: C.ink,
+    flexShrink: 1,
+    textAlign: 'center',
   },
   nextStepBtn: {
     flex: 2,
-    height: 48,
+    minHeight: 52,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     borderRadius: 14,
     backgroundColor: C.yellow,
     flexDirection: 'row',
@@ -2864,12 +2881,16 @@ const ss = StyleSheet.create({
     elevation: 3,
   },
   nextStepBtnText: {
-    fontSize: 13.5,
+    fontSize: 15,
     fontWeight: '800',
     color: C.primaryDeep,
+    flexShrink: 1,
+    textAlign: 'center',
   },
   ctaBtn: {
-    height: 50,
+    minHeight: 52,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     borderRadius: 14,
     backgroundColor: C.yellow,
     flexDirection: 'row',
@@ -2884,9 +2905,11 @@ const ss = StyleSheet.create({
     elevation: 3,
   },
   ctaBtnText: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '800',
     color: C.primaryDeep,
+    flexShrink: 1,
+    textAlign: 'center',
   },
   confirmBtn: {
     flex: 2,
@@ -2913,7 +2936,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   hiringRadioEmpty: {
     width: 18,

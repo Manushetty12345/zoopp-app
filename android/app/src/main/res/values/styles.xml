@@ -4,6 +4,18 @@
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Customize your theme here. -->
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <!-- Brand purple for system pieces (cursor, selection, pickers) -->
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorAccent">@color/brand_primary</item>
+        <!-- Date and time pickers use the brand purple instead of default teal -->
+        <item name="android:datePickerDialogTheme">@style/BrandPickerDialog</item>
+        <item name="android:timePickerDialogTheme">@style/BrandPickerDialog</item>
+    </style>
+
+    <style name="BrandPickerDialog" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorAccent">@color/brand_primary</item>
+        <item name="android:colorAccent">@color/brand_primary</item>
     </style>
 
 </resources>

@@ -32,11 +32,11 @@ const C = {
   gold: '#FFD400',         // Zoopp Gold accent
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F3F5F9',       // Crisp light canvas
-  ink: '#0F172A',
-  inkSoft: '#334155',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  canvas: '#F7F3FA',       // Crisp light canvas
+  ink: '#1F0A2E',
+  inkSoft: '#4A3A58',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenBg: '#ECFDF5',
   greenBorder: '#A7F3D0',
@@ -330,19 +330,6 @@ export default function AccountSettingsScreen() {
       {/* CLEAN SINGLE-TITLE HEADER */}
       <View style={[ss.header, { paddingTop: Math.max(insets.top, 14) }]}>
         <View style={ss.headerLeft}>
-          <TouchableOpacity
-            style={ss.backBtn}
-            onPress={() => {
-              if (navigation.canGoBack()) {
-                navigation.goBack();
-              } else {
-                navigation.navigate('Home');
-              }
-            }}
-            activeOpacity={0.75}
-          >
-            <ChevronLeft color={C.white} />
-          </TouchableOpacity>
           <Text style={ss.headerTitle}>My Account</Text>
         </View>
       </View>
@@ -394,7 +381,7 @@ export default function AccountSettingsScreen() {
                         <PhoneIcon color={C.accent} size={15} />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={ss.contactLabel}>PHONE NUMBER</Text>
+                        <Text style={ss.contactLabel}>Phone number</Text>
                         <Text style={ss.contactValue}>{mobileNumber}</Text>
                       </View>
                     </View>
@@ -406,7 +393,7 @@ export default function AccountSettingsScreen() {
                         <MailIcon color={C.accent} size={15} />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={ss.contactLabel}>EMAIL ADDRESS</Text>
+                        <Text style={ss.contactLabel}>Email address</Text>
                         <Text style={ss.contactValue} numberOfLines={1}>
                           {email}
                         </Text>
@@ -452,7 +439,7 @@ export default function AccountSettingsScreen() {
                       ]}
                     >
                       <View style={ss.kycTileTop}>
-                        <Text style={[ss.kycTileLabel, { color: C.amber }]}>PAN NUMBER</Text>
+                        <Text style={[ss.kycTileLabel, { color: C.amber }]}>PAN number</Text>
                         <ShieldIcon color={C.amber} size={15} />
                       </View>
                       <Text style={ss.kycTileValue}>{pan}</Text>
@@ -486,7 +473,7 @@ export default function AccountSettingsScreen() {
                       ]}
                     >
                       <View style={ss.kycTileTop}>
-                        <Text style={[ss.kycTileLabel, { color: C.teal }]}>FSSAI LICENSE</Text>
+                        <Text style={[ss.kycTileLabel, { color: C.teal }]}>FSSAI license</Text>
                         <ShieldIcon color={C.teal} size={15} />
                       </View>
                       <Text style={ss.kycTileValue}>{fssaiLicense}</Text>
@@ -504,7 +491,7 @@ export default function AccountSettingsScreen() {
                 <View style={ss.locationBox}>
                   <View style={ss.locationHeader}>
                     <MapPinIcon color={C.accent} size={16} />
-                    <Text style={ss.locationHeaderText}>REGISTERED ADDRESS</Text>
+                    <Text style={ss.locationHeaderText}>Registered address</Text>
                   </View>
 
                   {addressLine1 ? (
@@ -530,7 +517,7 @@ export default function AccountSettingsScreen() {
                       ) : null}
                       {pincode ? (
                         <View style={ss.locChip}>
-                          <Text style={ss.locChipLabel}>PINCODE</Text>
+                          <Text style={ss.locChipLabel}>Pincode</Text>
                           <Text style={ss.locChipVal}>{pincode}</Text>
                         </View>
                       ) : null}
@@ -553,7 +540,7 @@ export default function AccountSettingsScreen() {
 
             {/* 24/7 SUPPORT & APP INFO */}
             <View style={ss.card}>
-              <Text style={ss.sectionSuper}>SHIPPER SUPPORT DESK</Text>
+              <Text style={ss.sectionSuper}>Shipper support desk</Text>
               <Text style={ss.supportSub}>24/7 cold-chain operations &amp; billing assistance</Text>
 
               <View style={ss.supportRow}>
@@ -775,7 +762,7 @@ const ss = StyleSheet.create({
     fontSize: 22,
     fontWeight: '900',
     color: C.gold,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   nameRow: {
     flexDirection: 'row',
@@ -837,7 +824,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   contactValue: {
     fontSize: 14.5,
@@ -885,7 +872,7 @@ const ss = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     color: C.accent,
-    letterSpacing: 0.7,
+    letterSpacing: 0.2,
   },
   sectionTitle: {
     fontSize: 17,
@@ -905,7 +892,7 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '900',
     color: C.green,
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
 
   kycTilesWrap: {
@@ -928,13 +915,13 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '800',
     color: C.green,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   kycTileValue: {
     fontSize: 16,
     fontWeight: '900',
     color: C.ink,
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
   kycTileStatus: {
     fontSize: 12,
@@ -964,7 +951,7 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
   },
   addressLineText: {
     fontSize: 14.5,
@@ -992,7 +979,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   locChipVal: {
     fontSize: 13.5,
@@ -1024,12 +1011,12 @@ const ss = StyleSheet.create({
     marginBottom: 14,
   },
   supportRow: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     gap: 10,
     marginBottom: 14,
   },
   supportBtnPrimary: {
-    flex: 1,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1044,7 +1031,7 @@ const ss = StyleSheet.create({
     color: C.white,
   },
   supportBtnOutline: {
-    flex: 1,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

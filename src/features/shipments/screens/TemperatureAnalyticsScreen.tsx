@@ -39,11 +39,11 @@ const C = {
   primaryLight: 'rgba(111,3,166,0.08)',
   yellow: '#FFD400',
   white: '#FFFFFF',
-  canvas: '#F4F6F8',
+  canvas: '#F7F3FA',
   cardBg: '#FFFFFF',
-  ink: '#0F172A',
-  muted: '#64748B',
-  border: '#E2E8F0',
+  ink: '#1F0A2E',
+  muted: '#7A6A88',
+  border: '#E8DDF0',
   green: '#059669',
   greenLight: '#D1FAE5',
   blue: '#0284C7',
@@ -580,19 +580,21 @@ export default function TemperatureAnalyticsScreen() {
       {/* HEADER: STRAIGHT BRAND PURPLE + BACK + TITLE */}
       <View style={[ss.header, { paddingTop: Math.max(insets.top, 14) }]}>
         <View style={ss.headerLeft}>
-          <TouchableOpacity
-            style={ss.backBtn}
-            onPress={() => {
-              if (navigation.canGoBack()) {
-                navigation.goBack();
-              } else {
-                navigation.navigate('Home');
-              }
-            }}
-            activeOpacity={0.75}
-          >
-            <ChevronLeft color={C.white} />
-          </TouchableOpacity>
+          {route.name !== 'Analytics' && (
+            <TouchableOpacity
+              style={ss.backBtn}
+              onPress={() => {
+                if (navigation.canGoBack()) {
+                  navigation.goBack();
+                } else {
+                  navigation.navigate('Home');
+                }
+              }}
+              activeOpacity={0.75}
+            >
+              <ChevronLeft color={C.white} />
+            </TouchableOpacity>
+          )}
           <Text style={ss.headerTitle}>Temperature Analytics</Text>
         </View>
       </View>
@@ -612,6 +614,25 @@ export default function TemperatureAnalyticsScreen() {
               Loading temperature analytics...
             </Text>
           </View>
+        ) : !bookingId ? (
+          <View style={ss.emptyCard}>
+            <View style={ss.emptyIconCircle}>
+              <ShieldCheckIcon color={C.primary} size={28} />
+            </View>
+            <Text style={ss.emptyTitle}>No temperature data yet</Text>
+            <Text style={ss.emptySub}>
+              Once a truck is on the road, you'll see its live temperature, sensor
+              readings and door log here.
+            </Text>
+            <TouchableOpacity
+              style={ss.emptyCta}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              onPress={() => navigation.navigate('Book')}
+            >
+              <Text style={ss.emptyCtaText}>+ Book a reefer truck</Text>
+            </TouchableOpacity>
+          </View>
         ) : (
           <>
             {/* ACTIVE CONSIGNMENT DROPDOWN SELECTOR */}
@@ -621,7 +642,7 @@ export default function TemperatureAnalyticsScreen() {
               activeOpacity={shipmentsList.length > 0 ? 0.8 : 1}
             >
               <View style={{ flex: 1, marginRight: 10 }}>
-                <Text style={ss.selectorHint}>SELECTED SHIPMENT</Text>
+                <Text style={ss.selectorHint}>Selected shipment</Text>
                 <View style={ss.selectorRefRow}>
                   <Text style={ss.consigneeRefText} numberOfLines={1}>
                     {bookingId ? bookingRef : 'No Shipments Yet'}
@@ -644,7 +665,7 @@ export default function TemperatureAnalyticsScreen() {
             <View style={ss.heroComplianceCard}>
               <View style={ss.heroTopRow}>
                 <View>
-                  <Text style={ss.heroComplianceLabel}>TRIP SLA COMPLIANCE</Text>
+                  <Text style={ss.heroComplianceLabel}>Trip SLA compliance</Text>
                   <Text style={ss.heroComplianceVal}>
                     {compliancePercent != null ? `${compliancePercent}%` : 'In Spec'}
                   </Text>
@@ -711,7 +732,7 @@ export default function TemperatureAnalyticsScreen() {
               </View>
 
               <View style={ss.statTile}>
-                <Text style={ss.statTileLabel}>AVG HUMIDITY</Text>
+                <Text style={ss.statTileLabel}>Avg humidity</Text>
                 <Text style={ss.statTileVal}>
                   {stats.avgHumidityPercent != null
                     ? `${Number(stats.avgHumidityPercent).toFixed(1)}%`
@@ -721,7 +742,7 @@ export default function TemperatureAnalyticsScreen() {
               </View>
 
               <View style={ss.statTile}>
-                <Text style={ss.statTileLabel}>MIN TEMPERATURE</Text>
+                <Text style={ss.statTileLabel}>Min temperature</Text>
                 <Text style={[ss.statTileVal, { color: '#0284C7' }]}>
                   {stats.minTempC != null ? `${Number(stats.minTempC).toFixed(1)}°C` : '--'}
                 </Text>
@@ -729,7 +750,7 @@ export default function TemperatureAnalyticsScreen() {
               </View>
 
               <View style={ss.statTile}>
-                <Text style={ss.statTileLabel}>MAX TEMPERATURE</Text>
+                <Text style={ss.statTileLabel}>Max temperature</Text>
                 <Text style={[ss.statTileVal, { color: '#0284C7' }]}>
                   {stats.maxTempC != null ? `${Number(stats.maxTempC).toFixed(1)}°C` : '--'}
                 </Text>
@@ -740,8 +761,8 @@ export default function TemperatureAnalyticsScreen() {
             {/* FULL TRIP CONTINUOUS TEMPERATURE CHART */}
             <View style={ss.chartCard}>
               <View style={ss.chartCardHeader}>
-                <View>
-                  <Text style={ss.chartSuper}>CONTINUOUS DUAL SENSOR AUDIT</Text>
+                <View style={{ flex: 1, marginRight: 10 }}>
+                  <Text style={ss.chartSuper}>Continuous dual sensor audit</Text>
                   <Text style={ss.chartTitle}>Chamber Setpoint vs Real Readings</Text>
                 </View>
                 <View style={ss.liveDotGroup}>
@@ -772,9 +793,9 @@ export default function TemperatureAnalyticsScreen() {
             {/* DOOR SENSOR & ACCESS LOG (API 2) */}
             <View style={ss.doorLogCard}>
               <View style={ss.doorLogHeader}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, marginRight: 10 }}>
                   <DoorSensorIcon color={C.primary} size={18} />
-                  <View>
+                  <View style={{ flex: 1 }}>
                     <Text style={ss.doorLogTitle}>Door Sensor Access Log</Text>
                     <Text style={ss.doorLogSub}>
                       Total Openings: {doorSummary.totalDoorOpenings} · Unplanned:{' '}
@@ -868,7 +889,7 @@ export default function TemperatureAnalyticsScreen() {
                 <DownloadIcon color={C.primaryDeep} />
               )}
               <Text style={ss.exportBtnText}>
-                {exporting ? 'Preparing PDF...' : 'Download Certified Sensor PDF Audit'}
+                {exporting ? 'Preparing PDF...' : 'Download sensor report (PDF)'}
               </Text>
             </TouchableOpacity>
           </>
@@ -951,7 +972,7 @@ const ss = StyleSheet.create({
     fontSize: 9.5,
     fontWeight: '800',
     color: 'rgba(255,255,255,0.75)',
-    letterSpacing: 1,
+    letterSpacing: 0.2,
     textTransform: 'uppercase',
   },
   headerTitle: {
@@ -1000,7 +1021,7 @@ const ss = StyleSheet.create({
     fontSize: 10,
     fontWeight: '800',
     color: C.primary,
-    letterSpacing: 0.6,
+    letterSpacing: 0.2,
     marginBottom: 2,
   },
   selectorRefRow: {
@@ -1067,7 +1088,7 @@ const ss = StyleSheet.create({
     fontSize: 11.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.8,
+    letterSpacing: 0.2,
   },
   heroComplianceVal: {
     fontSize: 36,
@@ -1125,7 +1146,7 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '800',
     color: C.muted,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
   statTileVal: {
     fontSize: 22,
@@ -1163,7 +1184,7 @@ const ss = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '800',
     color: '#0284C7',
-    letterSpacing: 0.7,
+    letterSpacing: 0.2,
   },
   chartTitle: {
     fontSize: 15.5,
@@ -1172,6 +1193,7 @@ const ss = StyleSheet.create({
     marginTop: 2,
   },
   liveDotGroup: {
+    flexShrink: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
@@ -1269,6 +1291,7 @@ const ss = StyleSheet.create({
     marginTop: 2,
   },
   zeroBreachPill: {
+    flexShrink: 0,
     backgroundColor: '#ECFDF5',
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -1311,7 +1334,7 @@ const ss = StyleSheet.create({
   doorBadgeText: {
     fontSize: 10.5,
     fontWeight: '800',
-    letterSpacing: 0.4,
+    letterSpacing: 0.2,
   },
 
   // EXPORT BUTTON
@@ -1320,10 +1343,12 @@ const ss = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: C.yellow,
-    paddingVertical: 16,
-    borderRadius: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    minHeight: 52,
+    borderRadius: 12,
     gap: 9,
-    elevation: 4,
+    elevation: 2,
     shadowColor: '#0F172A',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.12,
@@ -1331,7 +1356,53 @@ const ss = StyleSheet.create({
   },
   exportBtnText: {
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
+    color: C.primaryDeep,
+    flexShrink: 1,
+  },
+  emptyCard: {
+    backgroundColor: C.cardBg,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: C.border,
+    paddingVertical: 32,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+  },
+  emptyIconCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#F4E8FB',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: C.ink,
+    textAlign: 'center',
+  },
+  emptySub: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: C.muted,
+    marginTop: 6,
+    textAlign: 'center',
+  },
+  emptyCta: {
+    marginTop: 20,
+    backgroundColor: C.yellow,
+    paddingHorizontal: 24,
+    minHeight: 50,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyCtaText: {
+    fontSize: 16,
+    fontWeight: '800',
     color: C.primaryDeep,
   },
   modalOverlay: {
