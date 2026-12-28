@@ -1,0 +1,144 @@
+{
+  "splash": {
+    "tagline": "Book Cold. Track Live.",
+    "subtitle": "Refrigerated Reefer Trucks Across India"
+  },
+  "login": {
+    "title": "Log in or sign up",
+    "subtitle": "Enter your mobile number to get an OTP.",
+    "mobileLabel": "Mobile number",
+    "mobilePlaceholder": "Mobile number",
+    "sendOtp": "Send OTP",
+    "sending": "Sending...",
+    "terms": "By continuing, you agree to our",
+    "termsLink": "Terms of Service",
+    "and": "and",
+    "privacyLink": "Privacy Policy",
+    "errorLength": "Enter your 10-digit mobile number",
+    "errorInvalid": "Mobile numbers start with 6, 7, 8 or 9",
+    "errorServer": "Failed to send OTP. Please try again."
+  },
+  "otp": {
+    "title": "Verify your number",
+    "subtitle": "Enter the 6-digit OTP sent to",
+    "change": "Change",
+    "verify": "Verify and continue",
+    "verifying": "Verifying...",
+    "noOtp": "Did not get the OTP?",
+    "resendIn": "Resend in",
+    "resend": "Resend OTP",
+    "safety": "Never share your OTP with anyone, including Zoopp.",
+    "errorWrong": "Incorrect OTP. Please try again.",
+    "errorServer": "Verification failed. Please try again.",
+    "devPreview": "Dev OTP Preview"
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "Pick the language you are most comfortable with. You can change it later in Settings.",
+    "continueIn": "Continue in",
+    "soon": "Soon"
+  },
+  "kyc": {
+    "title": "Business KYC",
+    "subtitle": "We need a few details to set up your account.",
+    "businessName": "Business Name",
+    "gstin": "GSTIN",
+    "pan": "PAN Number",
+    "fssai": "FSSAI Licence No.",
+    "address": "Address Line 1",
+    "city": "City",
+    "state": "State",
+    "pincode": "Pincode",
+    "submit": "Save & Continue",
+    "submitting": "Saving...",
+    "errorRequired": "This field is required",
+    "errorServer": "Failed to save profile. Please try again."
+  },
+  "privacy": {
+    "title": "Your data, your rights",
+    "subtitle": "India's Digital Personal Data Protection Act (DPDP) gives you full control.",
+    "dpdp": "I consent to Zoopp processing my personal data as described in the Privacy Policy.",
+    "marketing": "Send me updates about shipments, offers and new features.",
+    "analytics": "Help improve Zoopp by sharing anonymous usage data.",
+    "accept": "Accept & Continue",
+    "errorServer": "Failed to save consent. Please try again."
+  },
+  "appSecurity": {
+    "createPin": "Create your PIN",
+    "confirmPin": "Confirm your PIN",
+    "pinInfo": "It protects your bookings, invoices and documents if your phone is shared.",
+    "confirmInfo": "Enter the same 4 digits again.",
+    "appLockOn": "App lock is on",
+    "biometricTitle": "Unlock with fingerprint or face",
+    "biometricDesc": "Use your phone's biometrics to get in faster.",
+    "turnOff": "No thanks, skip",
+    "turnOn": "Turn on & finish",
+    "startOver": "Start over",
+    "errorMismatch": "PINs do not match. Try again.",
+    "nextOpenInfo": "Next time you open Zoopp, enter your PIN to continue."
+  },
+  "lock": {
+    "title": "Welcome back",
+    "subtitle": "Enter your PIN to continue",
+    "useBiometrics": "Use biometrics",
+    "errorWrong": "Incorrect PIN. Please try again.",
+    "attemptsLeft": "attempts left"
+  },
+  "home": {
+    "greeting_morning": "Good morning",
+    "greeting_afternoon": "Good afternoon",
+    "greeting_evening": "Good evening",
+    "activeFtlTrips": "Active FTL Trips",
+    "tempSla": "All within temp SLA",
+    "activeShipments": "Active Shipments",
+    "viewAll": "View all",
+    "bookNow": "Book Now",
+    "trackLive": "Track Live",
+    "documents": "Documents",
+    "claims": "Claims",
+    "errorLoad": "Failed to load dashboard. Pull to refresh."
+  },
+  "shipments": {
+    "title": "My Consignments",
+    "empty": "No shipments yet.",
+    "status_active": "Active",
+    "status_delivered": "Delivered",
+    "status_pending": "Pending",
+    "trackLive": "Track Live",
+    "detail": "View Details"
+  },
+  "tracking": {
+    "title": "Live Tracking",
+    "truck": "Truck",
+    "origin": "Origin",
+    "destination": "Destination",
+    "eta": "ETA",
+    "temperature": "Temperature",
+    "milestones": "Milestones",
+    "updating": "Updating...",
+    "errorLoad": "Failed to load tracking data."
+  },
+  "documents": {
+    "title": "Documents Vault",
+    "download": "Download",
+    "empty": "No documents found.",
+    "errorLoad": "Failed to load documents."
+  },
+  "claims": {
+    "title": "Claims",
+    "raise": "Raise a Claim",
+    "empty": "No claims raised yet.",
+    "errorLoad": "Failed to load claims.",
+    "errorSubmit": "Failed to submit claim. Try again."
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "error": "Something went wrong",
+    "networkError": "No internet connection. Please check and try again."
+  }
+}
